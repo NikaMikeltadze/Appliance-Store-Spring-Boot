@@ -1,4 +1,16 @@
 package com.epam.rd.autocode.assessment.appliances.model;
 
-public class Employee{
+import jakarta.persistence.Entity;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.Setter;
+import lombok.ToString;
+
+@Entity
+@Getter
+@Setter
+@EqualsAndHashCode(callSuper = true)
+@ToString(callSuper = true)
+public class Employee extends User {
+    String department;
 }

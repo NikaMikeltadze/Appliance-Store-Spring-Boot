@@ -1,4 +1,16 @@
 package com.epam.rd.autocode.assessment.appliances.model;
 
-public class Client {
+import jakarta.persistence.*;
+import lombok.*;
+
+@Entity
+
+@Getter
+@Setter
+@ToString(callSuper = true)
+@EqualsAndHashCode(callSuper = true)
+
+@Table(name = "client")
+public class Client extends User {
+    private String card;
 }
