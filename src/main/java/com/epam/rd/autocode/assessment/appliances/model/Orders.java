@@ -25,5 +25,6 @@ public class Orders {
     @JoinColumn(name = "orderRow_id")
     private Set<OrderRow> rows = new HashSet<>();
 
+    @Column(nullable = false)
     private Boolean approved;
 }

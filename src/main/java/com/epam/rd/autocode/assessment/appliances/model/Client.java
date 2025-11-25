@@ -12,5 +12,6 @@ import lombok.*;
 
 @Table(name = "client")
 public class Client extends User {
+    @Column(nullable = false)
     private String card;
 }
