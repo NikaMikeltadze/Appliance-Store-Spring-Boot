@@ -12,11 +12,14 @@ public class Appliance {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(nullable = false)
     private String name;
 
     @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
     private Category category;
 
+    @Column(nullable = false)
     private String model;
 
     @ManyToOne
@@ -24,14 +27,19 @@ public class Appliance {
     private Manufacturer manufacturer;
 
     @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
     private PowerType powerType;
 
+    @Column(nullable = false)
     private String characteristic;
 
+    @Column(nullable = false)
     private String description;
 
+    @Column(nullable = false)
     private Integer power;
 
+    @Column(nullable = false)
     private BigDecimal price;
 
 }
