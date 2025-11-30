@@ -27,5 +27,5 @@ public class Order {
     private Set<OrderRow> rows = new HashSet<>();
 
     @Column(nullable = false)
-    private Boolean approved;
+    private Boolean approved = false;
 }
