@@ -5,6 +5,9 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.HashSet;
+import java.util.Set;
+
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -14,6 +17,8 @@ public class OrderRequest {
 
     @NotNull
     Long employeeID;
+
+    private Set<OrderRowRequest> orderRows = new HashSet<>();
 
     boolean approved = false;
 }

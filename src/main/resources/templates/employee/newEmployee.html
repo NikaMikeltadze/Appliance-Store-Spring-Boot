@@ -13,9 +13,18 @@
 <div th:insert="~{menunavy::navy}"></div>
 <h1 th:text="#{employee.btn.new}"></h1>
 <form action="#" th:action="@{add-employee}" th:object="${employee}" method="post">
+    <p th:if="${#fields.hasErrors('name')}" class="text-danger" th:text="#{user.name.is.mandatory}"></p>
     <p><span th:text="#{object.user.name}"></span> <input type="text" th:field="*{name}"/></p>
+
+    <p th:if="${#fields.hasErrors('email')}" class="text-danger" th:text="#{user.email.is.correctly}"></p>
     <p><span th:text="#{object.user.email}"></span> <input type="text" th:field="*{email}"/></p>
+
+    <p th:if="${#fields.hasErrors('password')}" class="text-danger" th:text="#{user.password.is.correctly}">Invalid
+        password</p>
     <p><span th:text="#{object.user.password}"></span> <input type="text" th:field="*{password}"/></p>
+
+    <p th:if="${#fields.hasErrors('department')}" class="text-danger" th:text="#{user.department.is.blank}">Invalid
+        Department</p>
     <p><span th:text="#{object.employee.department}"></span> <input type="text" th:field="*{department}"/></p>
     <p><input type="submit" value="Submit"/> <input type="reset" value="Reset"/></p>
 </form>

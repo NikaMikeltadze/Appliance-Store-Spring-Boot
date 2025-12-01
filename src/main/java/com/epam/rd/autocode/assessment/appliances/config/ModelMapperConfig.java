@@ -28,6 +28,9 @@ public class ModelMapperConfig {
                                 .map(OrderRow::getId)
                                 .collect(Collectors.toSet()), OrderResponse::setRowIds));
 
+        modelMapper.typeMap(Orders.class, OrderResponse.class)
+                .addMappings(mapper ->
+                        mapper.skip(OrderResponse::setRowIds));
         return modelMapper;
     }
 }

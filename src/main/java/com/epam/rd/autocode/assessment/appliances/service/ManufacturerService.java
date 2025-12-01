@@ -12,4 +12,6 @@ public interface ManufacturerService {
     void save(ManufacturerDTO manufacturer);
 
     void delete(Long id);
+
+    boolean exists(Long id);
 }

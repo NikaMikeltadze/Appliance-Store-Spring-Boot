@@ -22,26 +22,26 @@
         <th th:text="#{object.user.email}"></th>
         <th th:text="#{object.user.password}"></th>
         <th th:text="#{object.employee.department}"></th>
-        <th >Operation</th>
+        <th>Operation</th>
     </tr>
     </thead>
     <tbody>
-        <tr th:each="employee: ${employees}">
-            <td th:text="${employee.id}"/>
-            <td th:text="${employee.name}"/>
-            <td th:text="${employee.email}"/>
-            <td th:text="${employee.password}"/>
-            <td th:text="${employee.department}"/>
-            <td>
-                <div>
-                    <a th:href="@{employees/}+${employee.id}+@{/delete}">
+    <tr th:each="employee: ${employees}">
+        <td th:text="${employee.id}"/>
+        <td th:text="${employee.name}"/>
+        <td th:text="${employee.email}"/>
+        <td th:text="${employee.password}"/>
+        <td th:text="${employee.department}"/>
+        <td>
+            <div>
+                <a th:href="@{'/employees/'+${employee.id}+'/delete'}">
                     <span class="icon">
                           <i class="fa fa-minus"></i>
                     </span>
-                    </a>
-                </div>
-            </td>
-        </tr>
+                </a>
+            </div>
+        </td>
+    </tr>
 
     </tbody>
 </table>

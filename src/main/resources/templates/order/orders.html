@@ -36,7 +36,7 @@
             <td><span class="float-end" th:text="${order.employee}"/></td>
             <td>
                 <div th:if="${order.approved}">
-                    <a th:href="@{orders/}+${order.id}+@{/unapproved}">
+                    <a th:href="@{'/orders/'+${order.id}+'/unapproved}'}">
                       <span class="icon">
                         <i class="fa fa-check"></i>
                       </span>
@@ -45,7 +45,7 @@
                 </div>
                 <!-- ELSE -->
                 <div th:unless="${order.approved}">
-                    <a th:href="@{orders/}+${order.id}+@{/approved}">
+                    <a th:href="@{'/orders/'+${order.id}+'/approved}'}">
                     <span class="icon">
                           <i class="fa fa-minus"></i>
                     </span>
@@ -56,12 +56,12 @@
             <td><span class="float-end" th:text="${order.getAmount}"/></td>
             <td>
                 <div>
-                    <a th:href="@{orders/}+${order.id}+@{/delete}">
+                    <a th:href="@{'/orders/'+${order.id}+'/delete'}">
                         <i class="fa fa-times"></i>
                     </a>
                 </div>
                 <div>
-                    <a th:href="@{orders/}+${order.id}+@{/edit}">
+                    <a th:href="@{'/orders/'+${order.id}+'/edit'}">
                         <i class="fa fa-edit"></i>
                     </a>
                 </div>
