@@ -17,11 +17,14 @@ public class ApplianceRequest {
     @NotBlank(message = "Name is mandatory")
     String name;
 
+    @NotBlank(message = "Category is mandatory")
+    String category;
+
     @NotBlank(message = "Model is mandatory")
     String model;
 
     @NotNull(message = "Manufacturer is mandatory")
-    Long manufacturerID;
+    Long manufacturerId;
 
     @NotBlank(message = "Power Type is mandatory")
     String powerType;

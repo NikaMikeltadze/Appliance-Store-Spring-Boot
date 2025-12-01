@@ -1,5 +1,6 @@
 package com.epam.rd.autocode.assessment.appliances.dto.response;
 
+import com.epam.rd.autocode.assessment.appliances.dto.common.ManufacturerDTO;
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -22,7 +23,7 @@ public class ApplianceResponse {
     private String model;
 
     @NotNull
-    private Long manufacturerId;
+    private ManufacturerDTO manufacturer;
 
     @NotBlank
     private String powerType;

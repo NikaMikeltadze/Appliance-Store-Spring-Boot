@@ -1,6 +1,6 @@
 package com.epam.rd.autocode.assessment.appliances.repository;
 
-import com.epam.rd.autocode.assessment.appliances.model.Order;
+import com.epam.rd.autocode.assessment.appliances.model.Orders;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
@@ -8,8 +8,8 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 @Repository
-public interface OrdersRepository extends JpaRepository<Order, Long> {
+public interface OrdersRepository extends JpaRepository<Orders, Long> {
     @Modifying
-    @Query("UPDATE Order e SET e.approved = true WHERE e.id = :orderId")
+    @Query("UPDATE Orders e SET e.approved = true WHERE e.id = :orderId")
     public void approveOrder(@Param("orderId") Long orderId);
 }
