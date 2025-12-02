@@ -1,25 +1,26 @@
 package com.epam.rd.autocode.assessment.appliances.dto.response;
 
-import jakarta.validation.constraints.NotNull;
+import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
+import java.math.BigDecimal;
 import java.util.HashSet;
 import java.util.Set;
 
 @Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class OrderResponse {
-    @NotNull
     private Long id;
 
-    @NotNull
-    private Long employeeId;
+    private String employeeName; // TODO: change to EmployeeResponce ??
 
-    @NotNull
-    private Long clientId;
+    private String clientName;  // TODO: change to ClientResponce ??
 
-    @NotNull
-    private Set<Long> rowIds = new HashSet<>();
+    private Set<OrderRowResponse> orderRows = new HashSet<>();
 
-    @NotNull
-    private Boolean approved;
+    private boolean approved;
+
+    private BigDecimal amount;
 }

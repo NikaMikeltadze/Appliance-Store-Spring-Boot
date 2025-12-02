@@ -10,11 +10,10 @@ import lombok.*;
 @Setter
 @NoArgsConstructor
 public class ClientResponse extends UserResponse {
-    @NotBlank
     private String card;
 
-    public ClientResponse(Long id, String name, String email, String password, String card) {
-        super(id, name, email, password);
+    public ClientResponse(Long id, String name, String email, String card) {
+        super(id, name, email);
         this.card = card;
     }
 }

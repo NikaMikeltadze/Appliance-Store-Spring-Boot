@@ -11,5 +11,9 @@ import org.springframework.stereotype.Repository;
 public interface OrdersRepository extends JpaRepository<Orders, Long> {
     @Modifying
     @Query("UPDATE Orders e SET e.approved = true WHERE e.id = :orderId")
-    public void approveOrder(@Param("orderId") Long orderId);
+    void approveOrder(@Param("orderId") Long orderId);
+
+    @Modifying
+    @Query("UPDATE Orders e SET e.approved = false WHERE e.id = :orderId")
+    void unApproveOrder(@Param("orderId") Long id);
 }
