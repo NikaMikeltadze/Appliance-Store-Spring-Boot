@@ -2,41 +2,37 @@ package com.epam.rd.autocode.assessment.appliances.service.impl;
 
 import com.epam.rd.autocode.assessment.appliances.dto.request.EmployeeRequest;
 import com.epam.rd.autocode.assessment.appliances.dto.response.EmployeeResponse;
-import com.epam.rd.autocode.assessment.appliances.model.Employee;
+import com.epam.rd.autocode.assessment.appliances.mapper.EmployeeMapper;
 import com.epam.rd.autocode.assessment.appliances.repository.EmployeeRepository;
 import com.epam.rd.autocode.assessment.appliances.service.EmployeeService;
-import org.modelmapper.ModelMapper;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.stream.Collectors;
 
 @Service
+@RequiredArgsConstructor
 public class EmployeeServiceImpl implements EmployeeService {
     private final EmployeeRepository employeeRepository;
-    private final ModelMapper modelMapper;
-
-    public EmployeeServiceImpl(EmployeeRepository employeeRepository, ModelMapper modelMapper) {
-        this.employeeRepository = employeeRepository;
-        this.modelMapper = modelMapper;
-    }
+    private final EmployeeMapper mapper;
 
     @Override
     public List<EmployeeResponse> getAll() {
         return employeeRepository.findAll()
                 .stream()
-                .map(this::entityToResp)
+                .map(mapper::toResponse)
                 .collect(Collectors.toList());
     }
 
     @Override
     public EmployeeResponse getById(Long id) {
-        return entityToResp(employeeRepository.findById(id).orElse(null));
+        return mapper.toResponse(employeeRepository.findById(id).orElse(null));
     }
 
     @Override
     public void save(EmployeeRequest employee) {
-        employeeRepository.save(reqToEntity(employee));
+        employeeRepository.save(mapper.toEntity(employee));
     }
 
     @Override
@@ -44,11 +40,4 @@ public class EmployeeServiceImpl implements EmployeeService {
         employeeRepository.deleteById(id);
     }
 
-    private EmployeeResponse entityToResp(Employee employee) {
-        return modelMapper.map(employee, EmployeeResponse.class);
-    }
-
-    private Employee reqToEntity(EmployeeRequest employee) {
-        return modelMapper.map(employee, Employee.class);
-    }
 }

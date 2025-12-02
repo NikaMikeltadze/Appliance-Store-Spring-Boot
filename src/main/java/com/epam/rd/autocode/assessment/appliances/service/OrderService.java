@@ -15,4 +15,6 @@ public interface OrderService {
     void delete(Long id);
 
     void approve(Long id);
+
+    void unApprove(Long id);
 }
