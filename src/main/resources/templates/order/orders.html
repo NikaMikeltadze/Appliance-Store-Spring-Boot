@@ -32,11 +32,11 @@
         <tbody>
         <tr th:each="order: ${orders}">
             <td><span class="float-end" th:text="${order.id}"/></td>
-            <td><span class="float-end" th:text="${order.client}"/></td>
-            <td><span class="float-end" th:text="${order.employee}"/></td>
+            <td><span class="float-end" th:text="${order.clientName}"/></td>  <!-- TODO: change to client.name if altering OrderResponse !-->
+            <td><span class="float-end" th:text="${order.employeeName}"/></td> <!-- TODO: change to employee.name if altering OrderResponse !-->
             <td>
                 <div th:if="${order.approved}">
-                    <a th:href="@{'/orders/'+${order.id}+'/unapproved}'}">
+                    <a th:href="@{'/orders/'+${order.id}+'/unapproved'}">
                       <span class="icon">
                         <i class="fa fa-check"></i>
                       </span>
@@ -45,7 +45,7 @@
                 </div>
                 <!-- ELSE -->
                 <div th:unless="${order.approved}">
-                    <a th:href="@{'/orders/'+${order.id}+'/approved}'}">
+                    <a th:href="@{'/orders/'+${order.id}+'/approved'}">
                     <span class="icon">
                           <i class="fa fa-minus"></i>
                     </span>
