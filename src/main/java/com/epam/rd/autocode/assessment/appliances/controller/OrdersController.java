@@ -1,8 +1,6 @@
 package com.epam.rd.autocode.assessment.appliances.controller;
 
-import com.epam.rd.autocode.assessment.appliances.dto.request.EmployeeRequest;
 import com.epam.rd.autocode.assessment.appliances.dto.request.OrderRequest;
-import com.epam.rd.autocode.assessment.appliances.dto.response.ClientResponse;
 import com.epam.rd.autocode.assessment.appliances.service.impl.ClientServiceImpl;
 import com.epam.rd.autocode.assessment.appliances.service.impl.EmployeeServiceImpl;
 import com.epam.rd.autocode.assessment.appliances.service.impl.OrderServiceImpl;

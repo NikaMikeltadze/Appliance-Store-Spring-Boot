@@ -1,6 +1,5 @@
 package com.epam.rd.autocode.assessment.appliances.dto.response;
 
-import jakarta.validation.constraints.NotBlank;
 import lombok.*;
 
 @EqualsAndHashCode(callSuper = true)

@@ -3,7 +3,6 @@ package com.epam.rd.autocode.assessment.appliances.mapper;
 import com.epam.rd.autocode.assessment.appliances.dto.request.OrderRequest;
 import com.epam.rd.autocode.assessment.appliances.dto.response.OrderResponse;
 import com.epam.rd.autocode.assessment.appliances.model.Orders;
-import com.epam.rd.autocode.assessment.appliances.repository.ApplianceInOrderRepository;
 import com.epam.rd.autocode.assessment.appliances.repository.ClientRepository;
 import com.epam.rd.autocode.assessment.appliances.repository.EmployeeRepository;
 import com.epam.rd.autocode.assessment.appliances.repository.OrdersRepository;
