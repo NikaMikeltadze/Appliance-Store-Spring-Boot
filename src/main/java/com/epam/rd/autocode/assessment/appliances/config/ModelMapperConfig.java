@@ -3,11 +3,9 @@ package com.epam.rd.autocode.assessment.appliances.config;
 import com.epam.rd.autocode.assessment.appliances.dto.request.ApplianceRequest;
 import com.epam.rd.autocode.assessment.appliances.dto.request.EmployeeRequest;
 import com.epam.rd.autocode.assessment.appliances.dto.response.ApplianceResponse;
-import com.epam.rd.autocode.assessment.appliances.dto.response.OrderResponse;
 import com.epam.rd.autocode.assessment.appliances.dto.response.OrderRowResponse;
 import com.epam.rd.autocode.assessment.appliances.model.Appliance;
 import com.epam.rd.autocode.assessment.appliances.model.Employee;
-import com.epam.rd.autocode.assessment.appliances.model.Orders;
 import com.epam.rd.autocode.assessment.appliances.model.OrderRow;
 import org.modelmapper.ModelMapper;
 import org.springframework.context.annotation.Bean;
@@ -23,7 +21,10 @@ public class ModelMapperConfig {
 
         modelMapper.createTypeMap(OrderRow.class, OrderRowResponse.class)
                 .addMappings(
-                        mapper -> mapper.skip(OrderRowResponse::setAppliance))
+                        mapper -> {
+                            mapper.skip(OrderRowResponse::setAppliance);
+                            mapper.skip(OrderRowResponse::setOrderId);
+                        })
                 .implicitMappings();
 
         modelMapper.createTypeMap(EmployeeRequest.class, Employee.class)
@@ -35,16 +36,6 @@ public class ModelMapperConfig {
                 .addMappings(mapper -> {
                     mapper.skip(Appliance::setId);
                     mapper.skip(Appliance::setManufacturer);
-                })
-                .implicitMappings();
-
-        modelMapper.createTypeMap(Orders.class, OrderResponse.class)
-                .addMappings(mapper -> {
-                    mapper.map(orders -> orders.getEmployee().getName(), OrderResponse::setEmployeeName);
-                    mapper.map(orders -> orders.getClient().getName(), OrderResponse::setClientName);
-
-                    mapper.skip(OrderResponse::setOrderRows);
-                    mapper.skip(OrderResponse::setAmount);
                 })
                 .implicitMappings();
 

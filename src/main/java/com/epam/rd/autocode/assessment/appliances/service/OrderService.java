@@ -3,6 +3,7 @@ package com.epam.rd.autocode.assessment.appliances.service;
 import com.epam.rd.autocode.assessment.appliances.dto.request.OrderRequest;
 import com.epam.rd.autocode.assessment.appliances.dto.response.OrderResponse;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 public interface OrderService {
@@ -17,4 +18,6 @@ public interface OrderService {
     void approve(Long id);
 
     void unApprove(Long id);
+
+    void addOrderRow(Long id, Long applianceId, Long quantity, BigDecimal price);
 }

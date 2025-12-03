@@ -14,9 +14,9 @@ import java.util.Set;
 public class OrderResponse {
     private Long id;
 
-    private String employeeName; // TODO: change to EmployeeResponce ??
+    private EmployeeResponse employee;
 
-    private String clientName;  // TODO: change to ClientResponce ??
+    private ClientResponse client;
 
     private Set<OrderRowResponse> orderRows = new HashSet<>();
 

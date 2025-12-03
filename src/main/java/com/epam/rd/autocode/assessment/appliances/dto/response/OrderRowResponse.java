@@ -14,6 +14,8 @@ public class OrderRowResponse {
 
     private ApplianceResponse appliance;
 
+    private Long orderId;
+
     private Long number;
 
     private BigDecimal amount;

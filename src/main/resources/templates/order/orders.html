@@ -32,8 +32,8 @@
         <tbody>
         <tr th:each="order: ${orders}">
             <td><span class="float-end" th:text="${order.id}"/></td>
-            <td><span class="float-end" th:text="${order.clientName}"/></td>  <!-- TODO: change to client.name if altering OrderResponse !-->
-            <td><span class="float-end" th:text="${order.employeeName}"/></td> <!-- TODO: change to employee.name if altering OrderResponse !-->
+            <td><span class="float-end" th:text="${order.client.name}"/></td>
+            <td><span class="float-end" th:text="${order.employee.name}"/></td>
             <td>
                 <div th:if="${order.approved}">
                     <a th:href="@{'/orders/'+${order.id}+'/unapproved'}">

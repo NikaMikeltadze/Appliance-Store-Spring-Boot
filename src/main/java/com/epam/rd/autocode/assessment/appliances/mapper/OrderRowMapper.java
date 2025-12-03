@@ -26,6 +26,7 @@ public class OrderRowMapper {
     public OrderRowResponse toResponse(OrderRow orderRow) {
         OrderRowResponse orderRowResponse = modelMapper.map(orderRow, OrderRowResponse.class);
         orderRowResponse.setAppliance(applianceMapper.toResponse(orderRow.getAppliance()));
+        orderRowResponse.setOrderId(orderRow.getOrder().getId());
 
         return orderRowResponse;
     }

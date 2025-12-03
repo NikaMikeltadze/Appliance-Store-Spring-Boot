@@ -1,9 +1,7 @@
 package com.epam.rd.autocode.assessment.appliances.model;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -26,8 +24,10 @@ public class Orders {
     @JoinColumn(name = "client_id")
     private Client client;
 
-    @OneToMany
-    @JoinColumn(name = "orderRow_id")
+
+    @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true)
+    @EqualsAndHashCode.Exclude
+    @ToString.Exclude
     private Set<OrderRow> orderRowSet = new HashSet<>();
 
     @Column(nullable = false)

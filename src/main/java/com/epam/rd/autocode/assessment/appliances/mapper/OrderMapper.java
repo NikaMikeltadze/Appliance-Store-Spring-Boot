@@ -5,22 +5,27 @@ import com.epam.rd.autocode.assessment.appliances.dto.response.OrderResponse;
 import com.epam.rd.autocode.assessment.appliances.model.Orders;
 import com.epam.rd.autocode.assessment.appliances.repository.ClientRepository;
 import com.epam.rd.autocode.assessment.appliances.repository.EmployeeRepository;
-import com.epam.rd.autocode.assessment.appliances.repository.OrdersRepository;
-import lombok.RequiredArgsConstructor;
-import org.modelmapper.ModelMapper;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
 import java.util.stream.Collectors;
 
 @Component
-@RequiredArgsConstructor
 public class OrderMapper {
-    private final ModelMapper modelMapper;
-    private final OrdersRepository ordersRepository;
     private final EmployeeRepository employeeRepository;
     private final ClientRepository clientRepository;
+    private final EmployeeMapper employeeMapper;
+    private final ClientMapper clientMapper;
     private final OrderRowMapper orderRowMapper;
+
+    public OrderMapper(EmployeeRepository employeeRepository, ClientRepository clientRepository, EmployeeMapper employeeMapper, ClientMapper clientMapper, @Lazy OrderRowMapper orderRowMapper) {
+        this.employeeRepository = employeeRepository;
+        this.clientRepository = clientRepository;
+        this.employeeMapper = employeeMapper;
+        this.clientMapper = clientMapper;
+        this.orderRowMapper = orderRowMapper;
+    }
 
 
     public Orders toEntity(OrderRequest orderRequest) {
@@ -39,7 +44,13 @@ public class OrderMapper {
     }
 
     public OrderResponse toResponse(Orders order) {
-        OrderResponse orderResponse = modelMapper.map(order, OrderResponse.class);
+        OrderResponse orderResponse = new OrderResponse();
+
+        orderResponse.setId(order.getId());
+
+        orderResponse.setEmployee(employeeMapper.toResponse(order.getEmployee()));
+        orderResponse.setClient(clientMapper.toResponse(order.getClient()));
+
         orderResponse.setOrderRows(
                 order.getOrderRowSet()
                         .stream()
@@ -50,10 +61,11 @@ public class OrderMapper {
         orderResponse.setAmount(
                 orderResponse.getOrderRows()
                         .stream()
-                        .map(orderRow -> orderRow.getAmount().multiply(orderRow.getAppliance().getPrice()))
+                        .map(orderRow -> orderRow.getAmount().multiply(BigDecimal.valueOf(orderRow.getNumber())))
                         .reduce(BigDecimal.ZERO, BigDecimal::add)
         );
 
+        orderResponse.setApproved(order.getApproved());
         return orderResponse;
     }
 }
