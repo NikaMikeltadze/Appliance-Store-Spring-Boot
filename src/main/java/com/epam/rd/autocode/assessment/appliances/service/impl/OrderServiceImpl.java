@@ -2,6 +2,7 @@ package com.epam.rd.autocode.assessment.appliances.service.impl;
 
 import com.epam.rd.autocode.assessment.appliances.dto.request.OrderRequest;
 import com.epam.rd.autocode.assessment.appliances.dto.response.OrderResponse;
+import com.epam.rd.autocode.assessment.appliances.exception.OrderNotFoundException;
 import com.epam.rd.autocode.assessment.appliances.mapper.OrderMapper;
 import com.epam.rd.autocode.assessment.appliances.model.OrderRow;
 import com.epam.rd.autocode.assessment.appliances.model.Orders;
@@ -13,7 +14,6 @@ import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
 import java.util.List;
-import java.util.Objects;
 import java.util.stream.Collectors;
 
 @Service
@@ -34,7 +34,8 @@ public class OrderServiceImpl implements OrderService {
 
     @Override
     public OrderResponse getById(Long id) {
-        return mapper.toResponse(Objects.requireNonNull(ordersRepository.findById(id).orElse(null)));
+        return mapper.toResponse(ordersRepository.findById(id).orElseThrow(() ->
+                new OrderNotFoundException(id, "find")));
     }
 
     @Override
@@ -44,26 +45,40 @@ public class OrderServiceImpl implements OrderService {
 
     @Override
     public void delete(Long id) {
-        ordersRepository.deleteById(id);
+        if (ordersRepository.existsById(id)) {
+            ordersRepository.deleteById(id);
+        } else {
+            throw new OrderNotFoundException(id, "delete");
+        }
     }
 
     @Override
     @Transactional
     public void approve(Long id) {
-        ordersRepository.approveOrder(id);
+        if (ordersRepository.existsById(id)) {
+            ordersRepository.approveOrder(id);
+        } else {
+            throw new OrderNotFoundException(id, "approve");
+        }
     }
 
     @Override
     @Transactional
     public void unApprove(Long id) {
-        ordersRepository.unApproveOrder(id);
+        if (ordersRepository.existsById(id)) {
+            ordersRepository.unApproveOrder(id);
+        } else {
+            throw new OrderNotFoundException(id, "unapprove");
+        }
+
     }
 
     @Override
     @Transactional
     public void addOrderRow(Long id, Long applianceId, Long quantity, BigDecimal price) {
         OrderRow orderRow = new OrderRow();
-        Orders order = ordersRepository.findById(id).orElseThrow(IllegalArgumentException::new); // TODO:exception
+        Orders order = ordersRepository.findById(id).orElseThrow(() ->
+                new OrderNotFoundException(id, "add OrderRow into"));
         orderRow.setOrder(order);
         orderRow.setAppliance(applianceRepository.findById(applianceId).orElse(null));
         orderRow.setNumber(quantity);

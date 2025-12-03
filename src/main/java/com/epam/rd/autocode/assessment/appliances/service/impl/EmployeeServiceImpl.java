@@ -2,6 +2,7 @@ package com.epam.rd.autocode.assessment.appliances.service.impl;
 
 import com.epam.rd.autocode.assessment.appliances.dto.request.EmployeeRequest;
 import com.epam.rd.autocode.assessment.appliances.dto.response.EmployeeResponse;
+import com.epam.rd.autocode.assessment.appliances.exception.EmployeeNotFoundException;
 import com.epam.rd.autocode.assessment.appliances.mapper.EmployeeMapper;
 import com.epam.rd.autocode.assessment.appliances.repository.EmployeeRepository;
 import com.epam.rd.autocode.assessment.appliances.service.EmployeeService;
@@ -27,7 +28,8 @@ public class EmployeeServiceImpl implements EmployeeService {
 
     @Override
     public EmployeeResponse getById(Long id) {
-        return mapper.toResponse(employeeRepository.findById(id).orElse(null));
+        return mapper.toResponse(employeeRepository.findById(id).orElseThrow(() ->
+                new EmployeeNotFoundException(id, "find")));
     }
 
     @Override
@@ -37,7 +39,11 @@ public class EmployeeServiceImpl implements EmployeeService {
 
     @Override
     public void delete(Long id) {
-        employeeRepository.deleteById(id);
+        if (employeeRepository.existsById(id)) {
+            employeeRepository.deleteById(id);
+        } else {
+            throw new EmployeeNotFoundException(id, "delete");
+        }
     }
 
 }

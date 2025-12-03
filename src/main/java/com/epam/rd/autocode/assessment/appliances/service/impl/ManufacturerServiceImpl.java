@@ -1,6 +1,8 @@
 package com.epam.rd.autocode.assessment.appliances.service.impl;
 
 import com.epam.rd.autocode.assessment.appliances.dto.common.ManufacturerDTO;
+import com.epam.rd.autocode.assessment.appliances.exception.ManufacturerNotFoundException;
+import com.epam.rd.autocode.assessment.appliances.exception.NonUniqueManufacturerException;
 import com.epam.rd.autocode.assessment.appliances.mapper.ManufacturerMapper;
 import com.epam.rd.autocode.assessment.appliances.repository.ManufacturerRepository;
 import com.epam.rd.autocode.assessment.appliances.service.ManufacturerService;
@@ -26,18 +28,25 @@ public class ManufacturerServiceImpl implements ManufacturerService {
 
     @Override
     public ManufacturerDTO getById(Long id) {
-        return mapper.toDTO(repository.findById(id).orElse(null));
+        return mapper.toDTO(repository.findById(id).orElseThrow(() ->
+                new ManufacturerNotFoundException(id, "find")));
     }
 
     @Override
     public void save(ManufacturerDTO manufacturer) {
-        // TODO: verify if it exists first and catch exception
+        if (repository.existsByName(manufacturer.getName())) {
+            throw new NonUniqueManufacturerException(manufacturer.getName());
+        }
         repository.save(mapper.toEntity(manufacturer));
     }
 
     @Override
     public void delete(Long id) {
-        repository.deleteById(id);
+        if (repository.existsById(id)) {
+            repository.deleteById(id);
+        } else {
+            throw new ManufacturerNotFoundException(id, "delete");
+        }
     }
 
     @Override
