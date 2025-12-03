@@ -2,6 +2,7 @@ package com.epam.rd.autocode.assessment.appliances.service.impl;
 
 import com.epam.rd.autocode.assessment.appliances.dto.request.ApplianceRequest;
 import com.epam.rd.autocode.assessment.appliances.dto.response.ApplianceResponse;
+import com.epam.rd.autocode.assessment.appliances.exception.ApplianceNotFoundException;
 import com.epam.rd.autocode.assessment.appliances.mapper.ApplianceMapper;
 import com.epam.rd.autocode.assessment.appliances.model.Appliance;
 import com.epam.rd.autocode.assessment.appliances.repository.ApplianceRepository;
@@ -19,7 +20,6 @@ public class ApplianceServiceImpl implements ApplianceService {
     private final ApplianceRepository repository;
     private final ApplianceMapper mapper;
 
-
     @Override
     public List<ApplianceResponse> getAll() {
         return repository.findAll()
@@ -30,7 +30,8 @@ public class ApplianceServiceImpl implements ApplianceService {
 
     @Override
     public ApplianceResponse getById(Long id) {
-        return mapper.toResponse(repository.findById(id).orElse(null));
+        return mapper.toResponse(repository.findById(id).orElseThrow(() ->
+                new ApplianceNotFoundException(id, "find")));
     }
 
     @Override
@@ -41,7 +42,11 @@ public class ApplianceServiceImpl implements ApplianceService {
 
     @Override
     public void delete(Long id) {
-        repository.deleteById(id);
+        if (repository.existsById(id)) {
+            repository.deleteById(id);
+        } else {
+            throw new ApplianceNotFoundException(id, "delete");
+        }
     }
 
 }

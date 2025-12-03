@@ -49,7 +49,7 @@ public class ApplianceController {
 
         applianceService.save(applianceRequest);
 
-        return "redirect:../appliances";
+        return "redirect:appliance/appliances";
     }
 
 
