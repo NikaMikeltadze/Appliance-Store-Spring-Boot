@@ -21,12 +21,12 @@
             <input type="hidden" th:value="${ordersId}" th:name="ordersId">
             <input type="hidden" th:value="${appliance.id}" th:name="applianceId">
             <span th:text="${appliance.name}"/>
-            <input th:name="quantity" placeholder="Quantity"/>
-            <input th:name="price" th:value="${appliance.price}"/>
-            <input type="submit" value="Add">
+            <input th:name="quantity" th:placeholder="#{input.quantity}"/>
+            <input th:name="price" th:value="${appliance.price}" readonly/>
+            <input type="submit" th:value="#{button.add}">
         </form>
     </th:block>
-    <a th:href="@{/orders}" class="btn btn-primary">To orders</a>
+    <a th:href="@{/orders}" class="btn btn-primary" th:text="#{button.toOrders}"></a>
 </main>
 <div th:insert="~{footer::footer}"></div>
 </body>

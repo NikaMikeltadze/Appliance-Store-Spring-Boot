@@ -8,12 +8,14 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 import org.springframework.web.servlet.i18n.LocaleChangeInterceptor;
 import org.springframework.web.servlet.i18n.SessionLocaleResolver;
 
+import java.util.Locale;
+
 @Configuration
 public class LocaleConfig implements WebMvcConfigurer {
     @Bean
-    LocaleResolver localeResolver() {
+    public LocaleResolver localeResolver() {
         SessionLocaleResolver slr = new SessionLocaleResolver();
-        slr.setDefaultLocale(java.util.Locale.US);
+        slr.setDefaultLocale(Locale.ENGLISH);
         return slr;
     }
 

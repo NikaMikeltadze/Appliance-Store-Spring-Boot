@@ -21,19 +21,19 @@
     <table class="table table-hover">
         <thead>
         <tr class="table-dark">
-            <th>ID</th>
-            <th>Client</th>
-            <th>Employee</th>
-            <th>Approved</th>
-            <th>Amount</th>
-            <th>Operation</th>
+            <th th:text="#{object.order.id}"></th>
+            <th th:text="#{object.order.client}"></th>
+            <th th:text="#{object.order.employee}"></th>
+            <th th:text="#{object.order.approved}"></th>
+            <th th:text="#{object.order.amount}"></th>
+            <th th:text="#{object.operation}"></th>
         </tr>
         </thead>
         <tbody>
         <tr th:each="order: ${orders}">
-            <td><span class="float-end" th:text="${order.id}"/></td>
-            <td><span class="float-end" th:text="${order.client.name}"/></td>
-            <td><span class="float-end" th:text="${order.employee.name}"/></td>
+            <td><span class="float-start" th:text="${order.id}"/></td>
+            <td><span class="float-start" th:text="${order.client.name}"/></td>
+            <td><span class="float-start" th:text="${order.employee.name}"/></td>
             <td>
                 <div th:if="${order.approved}">
                     <a th:href="@{'/orders/'+${order.id}+'/unapproved'}">

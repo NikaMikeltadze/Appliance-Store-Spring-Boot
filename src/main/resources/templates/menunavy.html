@@ -8,19 +8,41 @@
             <div class="collapse navbar-collapse">
                 <ul class="navbar-nav">
                     <li class="nav-item">
-                        <a class="nav-link" th:href="@{/clients}" th:text="#{clients.menu.name}"></a>
+                        <a class="nav-link" th:href="@{/clients}" th:text="#{clients.menu.name}"
+                           th:classappend="${activeURI != null && activeURI.startsWith('/clients')} ? 'navbar-brand' : ''"></a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" th:href="@{/employees}" th:text="#{employees.menu.name}"></a>
+                        <a class="nav-link" th:href="@{/employees}" th:text="#{employees.menu.name}"
+                           th:classappend="${activeURI != null && activeURI.startsWith('/employees')} ? 'navbar-brand' : ''"></a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" th:href="@{/manufacturers}" th:text="#{manufacturers.menu.name}"></a>
+                        <a class="nav-link" th:href="@{/manufacturers}" th:text="#{manufacturers.menu.name}"
+                           th:classappend="${activeURI != null && activeURI.startsWith('/manufacturers')} ? 'navbar-brand' : ''"></a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" th:href="@{/appliances}" th:text="#{appliances.menu.name}"></a>
+                        <a class="nav-link" th:href="@{/appliances}" th:text="#{appliances.menu.name}"
+                           th:classappend="${activeURI != null && activeURI.startsWith('/appliances')} ? 'navbar-brand' : ''"></a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" th:href="@{/orders}" th:text="#{order.menu.name}"></a>
+                        <a class="nav-link" th:href="@{/orders}" th:text="#{order.menu.name}"
+                           th:classappend="${activeURI != null && activeURI.startsWith('/orders')} ? 'navbar-brand' : ''"></a>
+                    </li>
+                </ul>
+
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                           aria-expanded="false">
+                            <span th:text="#{language.label}"></span>
+                        </a>
+
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li>
+                                <a class="dropdown-item" th:href="@{''(lang='en')}">English</a>
+                                <a class="dropdown-item" th:href="@{''(lang='ka')}">ქართული</a>
+                            </li>
+
+                        </ul>
                     </li>
                 </ul>
             </div>

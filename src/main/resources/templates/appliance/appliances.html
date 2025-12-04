@@ -27,21 +27,21 @@
             <th th:text="#{object.appliance.characteristic}"></th>
             <th th:text="#{object.appliance.description}"></th>
             <th th:text="#{object.appliance.power}"></th>
-            <th>Price</th>
+            <th th:text="#{object.appliance.price}"></th>
         </tr>
         </thead>
         <tbody>
         <tr th:each="appliance: ${appliances}">
-            <td><span class="float-end" th:text="${appliance.id}"/></td>
+            <td><span class="float-start" th:text="${appliance.id}"/></td>
             <td th:text="${appliance.name}"/>
-            <td><span class="float-end" th:text="${appliance.category}"/></td>
+            <td><span class="float-start" th:text="${appliance.category}"/></td>
             <td th:text="${appliance.model}"/>
-            <td><span class="float-end" th:text="${appliance.manufacturer.getName()}"/></td>
+            <td><span class="float-start" th:text="${appliance.manufacturer.getName()}"/></td>
             <td th:text="${appliance.powerType}"/>
             <td th:text="${appliance.characteristic}"/>
             <td th:text="${appliance.description}"/>
-            <td><span class="float-end" th:text="${appliance.power}"/></td>
-            <td><span class="float-end" th:text="${appliance.price}"/></td>
+            <td><span class="float-start" th:text="${appliance.power}"/></td>
+            <td><span class="float-start" th:text="${appliance.price}"/></td>
         </tr>
 
         </tbody>
