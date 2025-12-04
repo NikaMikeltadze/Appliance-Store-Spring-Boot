@@ -3,6 +3,7 @@ package com.epam.rd.autocode.assessment.appliances.controller;
 import com.epam.rd.autocode.assessment.appliances.dto.request.ClientRequest;
 import com.epam.rd.autocode.assessment.appliances.service.impl.ClientServiceImpl;
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -10,12 +11,9 @@ import org.springframework.web.bind.annotation.*;
 
 @Controller
 @RequestMapping("/clients")
-public class ClientController {
+@RequiredArgsConstructor
+public class ClientController extends BaseController {
     private final ClientServiceImpl clientService;
-
-    public ClientController(ClientServiceImpl clientService) {
-        this.clientService = clientService;
-    }
 
     @GetMapping
     public String clients(Model model) {

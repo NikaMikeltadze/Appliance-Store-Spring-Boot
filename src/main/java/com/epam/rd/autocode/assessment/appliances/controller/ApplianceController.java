@@ -6,6 +6,7 @@ import com.epam.rd.autocode.assessment.appliances.model.PowerType;
 import com.epam.rd.autocode.assessment.appliances.service.impl.ApplianceServiceImpl;
 import com.epam.rd.autocode.assessment.appliances.service.impl.ManufacturerServiceImpl;
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -13,14 +14,11 @@ import org.springframework.web.bind.annotation.*;
 
 @Controller
 @RequestMapping("/appliances")
-public class ApplianceController {
+@RequiredArgsConstructor
+public class ApplianceController extends BaseController {
     private final ApplianceServiceImpl applianceService;
     private final ManufacturerServiceImpl manufacturerService;
 
-    public ApplianceController(ApplianceServiceImpl applianceService, ManufacturerServiceImpl service) {
-        this.applianceService = applianceService;
-        this.manufacturerService = service;
-    }
 
     @GetMapping
     public String appliances(Model model) {
@@ -49,7 +47,7 @@ public class ApplianceController {
 
         applianceService.save(applianceRequest);
 
-        return "redirect:appliance/appliances";
+        return "redirect:/appliances";
     }
 
 

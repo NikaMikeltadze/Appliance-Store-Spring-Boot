@@ -3,6 +3,7 @@ package com.epam.rd.autocode.assessment.appliances.controller;
 import com.epam.rd.autocode.assessment.appliances.dto.request.EmployeeRequest;
 import com.epam.rd.autocode.assessment.appliances.service.impl.EmployeeServiceImpl;
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -10,12 +11,10 @@ import org.springframework.web.bind.annotation.*;
 
 @Controller
 @RequestMapping("/employees")
-public class EmployeeController {
+@RequiredArgsConstructor
+public class EmployeeController extends BaseController {
     private final EmployeeServiceImpl employeeService;
 
-    public EmployeeController(EmployeeServiceImpl employeeService) {
-        this.employeeService = employeeService;
-    }
 
     @GetMapping
     public String employees(Model model) {

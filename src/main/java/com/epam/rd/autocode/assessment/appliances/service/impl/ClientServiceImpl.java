@@ -1,5 +1,6 @@
 package com.epam.rd.autocode.assessment.appliances.service.impl;
 
+import com.epam.rd.autocode.assessment.appliances.aspect.LogQuery;
 import com.epam.rd.autocode.assessment.appliances.dto.request.ClientRequest;
 import com.epam.rd.autocode.assessment.appliances.dto.response.ClientResponse;
 import com.epam.rd.autocode.assessment.appliances.exception.ClientNotFoundException;
@@ -20,6 +21,7 @@ public class ClientServiceImpl implements ClientService {
     private final ClientMapper mapper;
 
     @Override
+    @LogQuery("Get All ClientResponse")
     public List<ClientResponse> getAll() {
         return clientRepository.findAll()
                 .stream()
@@ -28,17 +30,20 @@ public class ClientServiceImpl implements ClientService {
     }
 
     @Override
+    @LogQuery("Get ClientResponse By ID")
     public ClientResponse getById(Long id) {
         return mapper.toResponse(clientRepository.findById(id).orElseThrow(() ->
                 new ClientNotFoundException(id, "find")));
     }
 
     @Override
+    @LogQuery("Save ClientRequest")
     public void save(ClientRequest client) {
         clientRepository.save(mapper.toEntity(client));
     }
 
     @Override
+    @LogQuery("Delete Client By ID")
     public void delete(Long id) {
         if (clientRepository.existsById(id)) {
             clientRepository.deleteById(id);

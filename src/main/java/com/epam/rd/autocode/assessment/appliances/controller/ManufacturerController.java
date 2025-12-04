@@ -3,6 +3,7 @@ package com.epam.rd.autocode.assessment.appliances.controller;
 import com.epam.rd.autocode.assessment.appliances.dto.common.ManufacturerDTO;
 import com.epam.rd.autocode.assessment.appliances.service.impl.ManufacturerServiceImpl;
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -13,12 +14,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 
 @Controller
 @RequestMapping("/manufacturers")
-public class ManufacturerController {
+@RequiredArgsConstructor
+public class ManufacturerController extends BaseController {
     private final ManufacturerServiceImpl manufacturerService;
-
-    public ManufacturerController(ManufacturerServiceImpl manufacturerService) {
-        this.manufacturerService = manufacturerService;
-    }
 
     @GetMapping
     public String manufacturers(Model model) {

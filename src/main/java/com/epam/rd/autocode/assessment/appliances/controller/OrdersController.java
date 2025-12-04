@@ -6,6 +6,7 @@ import com.epam.rd.autocode.assessment.appliances.service.impl.ClientServiceImpl
 import com.epam.rd.autocode.assessment.appliances.service.impl.EmployeeServiceImpl;
 import com.epam.rd.autocode.assessment.appliances.service.impl.OrderServiceImpl;
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -15,18 +16,12 @@ import java.math.BigDecimal;
 
 @Controller
 @RequestMapping("/orders")
-public class OrdersController {
+@RequiredArgsConstructor
+public class OrdersController extends BaseController {
     private final OrderServiceImpl orderService;
     private final EmployeeServiceImpl employeeService;
     private final ClientServiceImpl clientService;
     private final ApplianceService applianceService;
-
-    public OrdersController(OrderServiceImpl orderService, EmployeeServiceImpl employeeService, ClientServiceImpl clientService, ApplianceService applianceService) {
-        this.orderService = orderService;
-        this.employeeService = employeeService;
-        this.clientService = clientService;
-        this.applianceService = applianceService;
-    }
 
     @GetMapping("")
     public String orders(Model model) {

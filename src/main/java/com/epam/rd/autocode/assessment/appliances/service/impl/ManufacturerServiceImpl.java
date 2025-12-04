@@ -1,5 +1,6 @@
 package com.epam.rd.autocode.assessment.appliances.service.impl;
 
+import com.epam.rd.autocode.assessment.appliances.aspect.LogQuery;
 import com.epam.rd.autocode.assessment.appliances.dto.common.ManufacturerDTO;
 import com.epam.rd.autocode.assessment.appliances.exception.ManufacturerNotFoundException;
 import com.epam.rd.autocode.assessment.appliances.exception.NonUniqueManufacturerException;
@@ -20,6 +21,7 @@ public class ManufacturerServiceImpl implements ManufacturerService {
 
 
     @Override
+    @LogQuery("Get All Manufacturers")
     public List<ManufacturerDTO> getAll() {
         return repository.findAll().stream()
                 .map(mapper::toDTO)
@@ -27,12 +29,14 @@ public class ManufacturerServiceImpl implements ManufacturerService {
     }
 
     @Override
+    @LogQuery("Get Manufacturer By ID")
     public ManufacturerDTO getById(Long id) {
         return mapper.toDTO(repository.findById(id).orElseThrow(() ->
                 new ManufacturerNotFoundException(id, "find")));
     }
 
     @Override
+    @LogQuery("Save Manufacturer")
     public void save(ManufacturerDTO manufacturer) {
         if (repository.existsByName(manufacturer.getName())) {
             throw new NonUniqueManufacturerException(manufacturer.getName());
@@ -41,6 +45,7 @@ public class ManufacturerServiceImpl implements ManufacturerService {
     }
 
     @Override
+    @LogQuery("Delete Manufacturer By ID")
     public void delete(Long id) {
         if (repository.existsById(id)) {
             repository.deleteById(id);
@@ -50,6 +55,7 @@ public class ManufacturerServiceImpl implements ManufacturerService {
     }
 
     @Override
+    @LogQuery("Check If Manufacturer Exists")
     public boolean exists(Long id) {
         return repository.existsById(id);
     }

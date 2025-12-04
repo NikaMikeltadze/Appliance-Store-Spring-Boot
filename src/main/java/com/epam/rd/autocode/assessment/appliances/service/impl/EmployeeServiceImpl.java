@@ -1,5 +1,6 @@
 package com.epam.rd.autocode.assessment.appliances.service.impl;
 
+import com.epam.rd.autocode.assessment.appliances.aspect.LogQuery;
 import com.epam.rd.autocode.assessment.appliances.dto.request.EmployeeRequest;
 import com.epam.rd.autocode.assessment.appliances.dto.response.EmployeeResponse;
 import com.epam.rd.autocode.assessment.appliances.exception.EmployeeNotFoundException;
@@ -19,6 +20,7 @@ public class EmployeeServiceImpl implements EmployeeService {
     private final EmployeeMapper mapper;
 
     @Override
+    @LogQuery("Get All EmployeeResponse")
     public List<EmployeeResponse> getAll() {
         return employeeRepository.findAll()
                 .stream()
@@ -27,17 +29,20 @@ public class EmployeeServiceImpl implements EmployeeService {
     }
 
     @Override
+    @LogQuery("Get EmployeeResponse By ID")
     public EmployeeResponse getById(Long id) {
         return mapper.toResponse(employeeRepository.findById(id).orElseThrow(() ->
                 new EmployeeNotFoundException(id, "find")));
     }
 
     @Override
+    @LogQuery("Save EmployeeRequest")
     public void save(EmployeeRequest employee) {
         employeeRepository.save(mapper.toEntity(employee));
     }
 
     @Override
+    @LogQuery("Delete EmployeeResponse By ID")
     public void delete(Long id) {
         if (employeeRepository.existsById(id)) {
             employeeRepository.deleteById(id);

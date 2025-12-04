@@ -1,5 +1,6 @@
 package com.epam.rd.autocode.assessment.appliances.service.impl;
 
+import com.epam.rd.autocode.assessment.appliances.aspect.LogQuery;
 import com.epam.rd.autocode.assessment.appliances.dto.request.ApplianceRequest;
 import com.epam.rd.autocode.assessment.appliances.dto.response.ApplianceResponse;
 import com.epam.rd.autocode.assessment.appliances.exception.ApplianceNotFoundException;
@@ -21,6 +22,7 @@ public class ApplianceServiceImpl implements ApplianceService {
     private final ApplianceMapper mapper;
 
     @Override
+    @LogQuery("Get All ApplianceResponse")
     public List<ApplianceResponse> getAll() {
         return repository.findAll()
                 .stream()
@@ -29,18 +31,21 @@ public class ApplianceServiceImpl implements ApplianceService {
     }
 
     @Override
+    @LogQuery("Get ApplianceResponse by ID")
     public ApplianceResponse getById(Long id) {
         return mapper.toResponse(repository.findById(id).orElseThrow(() ->
                 new ApplianceNotFoundException(id, "find")));
     }
 
     @Override
+    @LogQuery("Save ApplianceRequest")
     public void save(ApplianceRequest appliancerequest) {
         Appliance appliance = mapper.toEntity(appliancerequest);
         repository.save(appliance);
     }
 
     @Override
+    @LogQuery("Delete Appliance by ID")
     public void delete(Long id) {
         if (repository.existsById(id)) {
             repository.deleteById(id);
