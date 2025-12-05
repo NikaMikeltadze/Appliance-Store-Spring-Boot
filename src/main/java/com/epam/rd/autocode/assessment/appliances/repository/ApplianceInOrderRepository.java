@@ -8,6 +8,6 @@ import java.util.Set;
 
 public interface ApplianceInOrderRepository extends JpaRepository<OrderRow, Long> {
 
-    @NotNull
-    Set<OrderRow> findAllByApplianceId(Long applianceId);
+//    @NotNull TODO: remove this?
+//    Set<OrderRow> findAllByApplianceId(Long applianceId);
 }
