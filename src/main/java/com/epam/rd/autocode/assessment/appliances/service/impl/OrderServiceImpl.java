@@ -12,6 +12,9 @@ import com.epam.rd.autocode.assessment.appliances.repository.*;
 import com.epam.rd.autocode.assessment.appliances.service.OrderService;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
@@ -28,6 +31,7 @@ public class OrderServiceImpl implements OrderService {
 
     @Override
     @LogQuery("Get All OrderResponse")
+    @PreAuthorize("hasAnyRole('ADMIN','EMPLOYEE')")
     public List<OrderResponse> getAll() {
         return ordersRepository.findAll()
                 .stream()
@@ -36,6 +40,14 @@ public class OrderServiceImpl implements OrderService {
     }
 
     @Override
+    @LogQuery("Get All OrderResponse Paginated")
+    @PreAuthorize("hasAnyRole('ADMIN','EMPLOYEE')")
+    public Page<OrderResponse> getPaginated(int page, int size) {
+        return ordersRepository.findAll(PageRequest.of(page, size)).map(mapper::toResponse);
+    }
+
+    @Override
+    @PreAuthorize("hasAnyRole('ADMIN','EMPLOYEE') or @orderSecurity.isOwner(id,authentication.name)")
     @LogQuery("Get OrderResponse By ID")
     public OrderResponse getById(Long id) {
         return mapper.toResponse(ordersRepository.findById(id).orElseThrow(() ->
@@ -43,6 +55,7 @@ public class OrderServiceImpl implements OrderService {
     }
 
     @Override
+    @PreAuthorize("hasAnyRole('ADMIN','EMPLOYEE','CLIENT')")
     @LogQuery("Save OrderRequest")
     public void save(OrderRequest order) {
         ordersRepository.save(mapper.toEntity(order));
@@ -50,6 +63,7 @@ public class OrderServiceImpl implements OrderService {
 
     @Override
     @LogQuery("Delete Order By ID")
+    @PreAuthorize("hasAnyRole('ADMIN','EMPLOYEE') or @orderSecurity.isOwner(id,authentication.name)")
     public void delete(Long id) {
         if (ordersRepository.existsById(id)) {
             ordersRepository.deleteById(id);
@@ -60,6 +74,7 @@ public class OrderServiceImpl implements OrderService {
 
     @Override
     @Transactional
+    @PreAuthorize("hasAnyRole('ADMIN','EMPLOYEE')")
     @LogQuery("Approve OrderResponse By ID")
     public void approve(Long id) {
         if (ordersRepository.existsById(id)) {
@@ -71,6 +86,7 @@ public class OrderServiceImpl implements OrderService {
 
     @Override
     @Transactional
+    @PreAuthorize("hasAnyRole('ADMIN','EMPLOYEE')")
     @LogQuery("UnApprove OrderResponse By ID")
     public void unApprove(Long id) {
         if (ordersRepository.existsById(id)) {
@@ -83,6 +99,7 @@ public class OrderServiceImpl implements OrderService {
 
     @Override
     @Transactional
+    @PreAuthorize("hasAnyRole('ADMIN','EMPLOYEE') or @orderSecurity.isOwner(id,authentication.name)")
     @LogQuery("Add OrderRow into Order")
     public void addOrderRow(Long id, Long applianceId, Long quantity, BigDecimal price) {
         OrderRow orderRow = new OrderRow();
@@ -97,4 +114,8 @@ public class OrderServiceImpl implements OrderService {
         applianceInOrderRepository.save(orderRow);
     }
 
+    @Override
+    public Page<OrderResponse> getByClientEmail(String username, int page, int size) {
+        return ordersRepository.getByClient_Email(username, PageRequest.of(page, size)).map(mapper::toResponse);
+    }
 }

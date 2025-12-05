@@ -8,6 +8,9 @@ import com.epam.rd.autocode.assessment.appliances.mapper.EmployeeMapper;
 import com.epam.rd.autocode.assessment.appliances.repository.EmployeeRepository;
 import com.epam.rd.autocode.assessment.appliances.service.EmployeeService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -20,6 +23,7 @@ public class EmployeeServiceImpl implements EmployeeService {
     private final EmployeeMapper mapper;
 
     @Override
+    @PreAuthorize("hasRole('ADMIN')")
     @LogQuery("Get All EmployeeResponse")
     public List<EmployeeResponse> getAll() {
         return employeeRepository.findAll()
@@ -29,6 +33,14 @@ public class EmployeeServiceImpl implements EmployeeService {
     }
 
     @Override
+    @PreAuthorize("hasRole('ADMIN')")
+    @LogQuery("Get All EmployeeResponse Paginated")
+    public Page<EmployeeResponse> getPaginated(int page, int size) {
+        return employeeRepository.findAll(PageRequest.of(page, size)).map(mapper::toResponse);
+    }
+
+    @Override
+    @PreAuthorize("hasRole('ADMIN')")
     @LogQuery("Get EmployeeResponse By ID")
     public EmployeeResponse getById(Long id) {
         return mapper.toResponse(employeeRepository.findById(id).orElseThrow(() ->
@@ -36,12 +48,14 @@ public class EmployeeServiceImpl implements EmployeeService {
     }
 
     @Override
+    @PreAuthorize("hasRole('ADMIN')")
     @LogQuery("Save EmployeeRequest")
     public void save(EmployeeRequest employee) {
         employeeRepository.save(mapper.toEntity(employee));
     }
 
     @Override
+    @PreAuthorize("hasRole('ADMIN')")
     @LogQuery("Delete EmployeeResponse By ID")
     public void delete(Long id) {
         if (employeeRepository.existsById(id)) {

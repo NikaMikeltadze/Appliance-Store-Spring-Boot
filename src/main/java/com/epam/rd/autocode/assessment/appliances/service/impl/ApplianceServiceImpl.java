@@ -9,6 +9,10 @@ import com.epam.rd.autocode.assessment.appliances.model.Appliance;
 import com.epam.rd.autocode.assessment.appliances.repository.ApplianceRepository;
 import com.epam.rd.autocode.assessment.appliances.service.ApplianceService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -22,6 +26,7 @@ public class ApplianceServiceImpl implements ApplianceService {
     private final ApplianceMapper mapper;
 
     @Override
+    @PreAuthorize("hasAnyRole('ADMIN','EMPLOYEE')")
     @LogQuery("Get All ApplianceResponse")
     public List<ApplianceResponse> getAll() {
         return repository.findAll()
@@ -31,6 +36,13 @@ public class ApplianceServiceImpl implements ApplianceService {
     }
 
     @Override
+    public Page<ApplianceResponse> getPaginated(int page, int size) {
+        return repository.findAll(PageRequest.of(page, size, Sort.by("name")))
+                .map(mapper::toResponse);
+    }
+
+    @Override
+    @PreAuthorize("hasAnyRole('ADMIN','EMPLOYEE')")
     @LogQuery("Get ApplianceResponse by ID")
     public ApplianceResponse getById(Long id) {
         return mapper.toResponse(repository.findById(id).orElseThrow(() ->
@@ -38,6 +50,7 @@ public class ApplianceServiceImpl implements ApplianceService {
     }
 
     @Override
+    @PreAuthorize("hasAnyRole('ADMIN','EMPLOYEE')")
     @LogQuery("Save ApplianceRequest")
     public void save(ApplianceRequest appliancerequest) {
         Appliance appliance = mapper.toEntity(appliancerequest);
@@ -45,6 +58,7 @@ public class ApplianceServiceImpl implements ApplianceService {
     }
 
     @Override
+    @PreAuthorize("hasAnyRole('ADMIN','EMPLOYEE')")
     @LogQuery("Delete Appliance by ID")
     public void delete(Long id) {
         if (repository.existsById(id)) {
