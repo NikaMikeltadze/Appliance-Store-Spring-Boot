@@ -1,9 +1,11 @@
 package com.epam.rd.autocode.assessment.appliances.controller;
 
 import com.epam.rd.autocode.assessment.appliances.dto.request.ClientRequest;
+import com.epam.rd.autocode.assessment.appliances.dto.response.ClientResponse;
 import com.epam.rd.autocode.assessment.appliances.service.impl.ClientServiceImpl;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -16,8 +18,15 @@ public class ClientController extends BaseController {
     private final ClientServiceImpl clientService;
 
     @GetMapping
-    public String clients(Model model) {
-        model.addAttribute("clients", clientService.getAll());
+    public String clients(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            Model model) {
+        Page<ClientResponse> clients = clientService.getPaginated(page, size);
+        model.addAttribute("clients", clients);
+        model.addAttribute("currPage", page);
+        model.addAttribute("totalPages", clients.getTotalPages());
+        model.addAttribute("size", size);
         return "client/clients";
     }
 

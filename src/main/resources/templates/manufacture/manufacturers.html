@@ -28,6 +28,46 @@
     </tbody>
 </table>
 <a th:href="@{manufacturers/add}" class="btn btn-primary" th:text="#{manufacturer.btn.new}"></a>
+
+<div class="d-flex justify-content-end mb-3">
+    <label class="me-2 align-self-center" th:text="#{pagination.itemsPerPage}">Items per page:</label>
+    <select class="form-select form-select-sm w-auto"
+            onchange="window.location.href=this.value">
+        <option th:value="@{/manufacturers(page=0, size=5)}"
+                th:selected="${size == 5}">5
+        </option>
+        <option th:value="@{/manufacturers(page=0, size=10)}"
+                th:selected="${size == 10}">10
+        </option>
+        <option th:value="@{/manufacturers(page=0, size=20)}"
+                th:selected="${size == 20}">20
+        </option>
+        <option th:value="@{/manufacturers(page=0, size=50)}"
+                th:selected="${size == 50}">50
+        </option>
+    </select>
+</div>
+
+<div class="pagination mt-3 d-flex align-items-center">
+
+    <a th:if="${currPage > 0}"
+       th:href="@{/manufacturers(page=${currPage - 1}, size=${size})}"
+       class="btn btn-secondary btn-sm"
+       th:text="#{pagination.previous}">Previous</a>
+
+    <span class="mx-2">
+            <span th:text="#{pagination.page}">Page</span>
+            <span th:text="${currPage + 1}">1</span> /
+            <span th:text="${totalPages}">1</span>
+        </span>
+
+    <a th:if="${currPage + 1 < totalPages}"
+       th:href="@{/manufacturers(page=${currPage + 1}, size=${size})}"
+       class="btn btn-secondary btn-sm"
+       th:text="#{pagination.next}">Next</a>
+</div>
+
+
 <div th:insert="~{footer::footer}"></div>
 </body>
 </html>

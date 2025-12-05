@@ -1,12 +1,14 @@
 package com.epam.rd.autocode.assessment.appliances.controller;
 
 import com.epam.rd.autocode.assessment.appliances.dto.request.ApplianceRequest;
+import com.epam.rd.autocode.assessment.appliances.dto.response.ApplianceResponse;
 import com.epam.rd.autocode.assessment.appliances.model.Category;
 import com.epam.rd.autocode.assessment.appliances.model.PowerType;
 import com.epam.rd.autocode.assessment.appliances.service.impl.ApplianceServiceImpl;
 import com.epam.rd.autocode.assessment.appliances.service.impl.ManufacturerServiceImpl;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -21,8 +23,16 @@ public class ApplianceController extends BaseController {
 
 
     @GetMapping
-    public String appliances(Model model) {
-        model.addAttribute("appliances", applianceService.getAll());
+    public String appliancesPaged(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            Model model) {
+        Page<ApplianceResponse> appliances = applianceService.getPaginated(page, size);
+
+        model.addAttribute("appliances", applianceService.getPaginated(page, size));
+        model.addAttribute("currPage", page);
+        model.addAttribute("totalPages", appliances.getTotalPages());
+        model.addAttribute("size", size);
         return "appliance/appliances";
     }
 
