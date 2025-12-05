@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html
+        xmlns:th="http://www.thymeleaf.org"
+        xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <body>
 <div th:fragment="navy">
     <nav class="navbar navbar-expand-sm bg-primary navbar-dark">
@@ -7,23 +9,23 @@
             <a class="navbar-brand" href="/" th:text="#{shop.name}"></a>
             <div class="collapse navbar-collapse">
                 <ul class="navbar-nav">
-                    <li class="nav-item">
+                    <li class="nav-item" sec:authorize="hasAnyRole('ADMIN','EMPLOYEE')">
                         <a class="nav-link" th:href="@{/clients}" th:text="#{clients.menu.name}"
                            th:classappend="${activeURI != null && activeURI.startsWith('/clients')} ? 'navbar-brand' : ''"></a>
                     </li>
-                    <li class="nav-item">
+                    <li class="nav-item" sec:authorize="hasRole('ADMIN')">
                         <a class="nav-link" th:href="@{/employees}" th:text="#{employees.menu.name}"
                            th:classappend="${activeURI != null && activeURI.startsWith('/employees')} ? 'navbar-brand' : ''"></a>
                     </li>
-                    <li class="nav-item">
+                    <li class="nav-item" sec:authorize="hasRole('ADMIN')">
                         <a class="nav-link" th:href="@{/manufacturers}" th:text="#{manufacturers.menu.name}"
                            th:classappend="${activeURI != null && activeURI.startsWith('/manufacturers')} ? 'navbar-brand' : ''"></a>
                     </li>
-                    <li class="nav-item">
+                    <li class="nav-item" sec:authorize="hasAnyRole('ADMIN','EMPLOYEE')">
                         <a class="nav-link" th:href="@{/appliances}" th:text="#{appliances.menu.name}"
                            th:classappend="${activeURI != null && activeURI.startsWith('/appliances')} ? 'navbar-brand' : ''"></a>
                     </li>
-                    <li class="nav-item">
+                    <li class="nav-item" sec:authorize="hasAnyRole('ADMIN','EMPLOYEE', 'CLIENT')">
                         <a class="nav-link" th:href="@{/orders}" th:text="#{order.menu.name}"
                            th:classappend="${activeURI != null && activeURI.startsWith('/orders')} ? 'navbar-brand' : ''"></a>
                     </li>
@@ -45,7 +47,18 @@
                         </ul>
                     </li>
                 </ul>
+
             </div>
+            <div sec:authorize="isAuthenticated()" class="text-end me-3">
+                <span th:text="#{security.loggedInAs}"></span>
+                <b sec:authentication="name"></b>
+                <span sec:authentication="principal.authorities"></span>
+            </div>
+
+            <a class="btn btn-outline-danger"
+               th:text="#{security.logout}"
+               th:href="@{/logout}"></a>
+            </a>
         </div>
     </nav>
 </div>
