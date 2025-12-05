@@ -29,5 +29,11 @@ public class GlobalExceptionHandler {
         return "error/409";
     }
 
+    @ExceptionHandler(IllegalStateException.class)
+    public String handleIllegalStateException(IllegalStateException exception, Model model) {
+        model.addAttribute("message", exception.getMessage());
+        return "error/409";
+    }
+
 
 }
