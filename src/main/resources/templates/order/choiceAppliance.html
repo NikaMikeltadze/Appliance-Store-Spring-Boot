@@ -18,13 +18,17 @@
 
     <th:block th:each="appliance: ${appliances}">
         <form class="store-form" th:action="@{add-into-order}" method="post">
-            <input type="hidden" th:value="${ordersId}" th:name="ordersId">
-            <input type="hidden" th:value="${appliance.id}" th:name="applianceId">
+            <div th:insert="~{blocks/csrf :: csrf-token}"></div>
+            <input type="hidden" name="applianceId" th:value="${appliance.id}"/>
+
             <span th:text="${appliance.name}"/>
-<!--            TODO: error text not showing-->
-            <p th:if="${#fields.hasErrors('orderRowRequest')}" class="text-danger" th:text="#{appliance.quantity.invalid}"></p>
-            <input th:name="quantity" th:placeholder="#{input.quantity}"/>
-            <input th:name="price" th:value="${appliance.price}" readonly/>
+
+            <p class="text-danger" th:if="${invalidNumber} and ${failedApplianceId} == ${appliance.id}"
+               th:text="#{appliance.price.invalid}"></p>
+            <input th:placeholder="#{input.number}" name="number"/>
+
+            <input th:placeholder="${appliance.price}" th:value="${appliance.price}" name="amount" readonly/>
+
             <input type="submit" th:value="#{button.add}">
         </form>
     </th:block>

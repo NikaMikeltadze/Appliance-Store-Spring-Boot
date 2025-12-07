@@ -55,10 +55,11 @@
                 <span sec:authentication="principal.authorities"></span>
             </div>
 
-            <a class="btn btn-outline-danger"
-               th:text="#{security.logout}"
-               th:href="@{/logout}"></a>
-            </a>
+            <form th:action="@{/logout}" method="post" style="display: inline;">
+                <div th:insert="~{blocks/csrf :: csrf-token}"></div>
+                <button type="submit" class="btn btn-outline-danger" th:text="#{security.logout}"></button>
+            </form>
+
         </div>
     </nav>
 </div>

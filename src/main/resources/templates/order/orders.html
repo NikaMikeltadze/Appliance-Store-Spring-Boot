@@ -24,7 +24,7 @@
         <thead>
         <tr class="table-dark">
             <th th:text="#{object.order.id}"></th>
-            <th th:text="#{object.order.client}"></th>
+            <th sec:authorize="hasAnyRole('ADMIN','EMPLOYEE')" th:text="#{object.order.client}"></th>
             <th th:text="#{object.order.employee}"></th>
             <th th:text="#{object.order.approved}"></th>
             <th th:text="#{object.order.amount}"></th>
@@ -34,8 +34,38 @@
         <tbody>
         <tr th:each="order: ${orders}">
             <td><span class="float-start" th:text="${order.id}"/></td>
-            <td><span class="float-start" th:text="${order.client.name}"/></td>
-            <td><span class="float-start" th:text="${order.employee.name}"/></td>
+            <td sec:authorize="hasAnyRole('ADMIN','EMPLOYEE')">
+                <span class="float-start" th:text="${order.client.name}"/>
+            </td>
+
+            <td>
+                <form th:action="@{'/orders/' + ${order.id} + '/assign-employee'}"
+                      method="post"
+                      sec:authorize="hasRole('ADMIN')">
+                    <div th:insert="~{blocks/csrf :: csrf-token}"></div>
+                    <select name="employeeId" class="form-select form-select-sm w-auto"
+                            onchange="this.form.submit()">
+
+                        <option th:value="0"
+                                th:selected="${order.employee == null}"
+                                th:text="#{order.not.assigned}">
+                        </option>
+
+                        <option th:each="employee : ${employees}"
+                                th:value="${employee.id}"
+                                th:selected="${order.employee != null ? employee.id == order.employee.id : false}"
+                                th:text="${employee.name}">
+                        </option>
+                    </select>
+                </form>
+
+                <span class="float-start"
+                      sec:authorize="hasAnyRole('CLIENT','EMPLOYEE')"
+                      th:text="${order.employee != null ? order.employee.name : #messages.msg('order.not.assigned')}">
+    </span>
+            </td>
+
+
             <td>
                 <div th:if="${order.approved}">
                     <a th:href="@{'/orders/'+${order.id}+'/unapproved'}" sec:authorize="hasAnyRole('ADMIN','EMPLOYEE')">
@@ -48,7 +78,7 @@
                         <i class="fa fa-check"></i>
                       </span>
                 </div>
-                <!-- ELSE -->
+
                 <div th:unless="${order.approved}">
                     <a th:href="@{'/orders/'+${order.id}+'/approved'}" sec:authorize="hasAnyRole('ADMIN','EMPLOYEE')">
                     <span class="icon">
@@ -60,24 +90,34 @@
                     </span>
                 </div>
             </td>
-            <td><span class="float-end" th:text="${order.getAmount}"/></td>
+            <td><span class="float-start" th:text="${order.getAmount}"/></td>
             <td>
-                <div>
-                    <a th:href="@{'/orders/'+${order.id}+'/delete'}">
-                        <i class="fa fa-times"></i>
-                    </a>
-                </div>
-                <div>
-                    <a th:href="@{'/orders/'+${order.id}+'/edit'}">
+                <form th:action="@{'/orders/delete/'+${order.id}}" method="post" style="display:inline;">
+                    <div th:insert="~{blocks/csrf :: csrf-token}"></div>
+                    <button type="submit"
+                            class="btn p-0 m-0 border-0 bg-transparent text-danger"
+                            title="Delete">
+                        <i class="fa fa-minus"></i>
+                    </button>
+                </form>
+
+                <form th:action="@{'/orders/edit/'+${order.id}}" method="post" style="display:inline;">
+                    <div th:insert="~{blocks/csrf :: csrf-token}"></div>
+                    <button type="submit"
+                            class="btn p-0 m-0 border-0 bg-transparent"
+                            title="Delete">
                         <i class="fa fa-edit"></i>
-                    </a>
-                </div>
+                    </button>
+                </form>
 
             </td>
         </tr>
         </tbody>
     </table>
-    <a th:href="@{orders/add}" class="btn btn-primary" th:text="#{orders.btn.new}"></a>
+    <form th:action="@{/orders/add-order}" method="post" sec:authorize="hasRole('CLIENT')">
+        <div th:insert="~{blocks/csrf :: csrf-token}"></div>
+        <button type="submit" class="btn btn-primary" th:text="#{orders.btn.new}"></button>
+    </form>
 
     <div class="d-flex justify-content-end mb-3">
         <label class="me-2 align-self-center" th:text="#{pagination.itemsPerPage}">Items per page:</label>

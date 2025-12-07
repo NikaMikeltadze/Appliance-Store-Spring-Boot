@@ -18,13 +18,16 @@
 <div th:object="${order}">
     <p><span th:text="#{object.order.id}"></span> <input type="text" th:field="*{id}" readonly/></p>
     <p><span th:text="#{object.order.client}"></span> <input type="text" th:field="*{client.name}" readonly/></p>
-    <p><span th:text="#{object.order.employee}"></span> <input type="text" th:field="*{employee.name}" readonly/></p>
+    <p><span th:text="#{object.order.employee}"></span> <input type="text"
+                                                               th:value="${order.employee != null ? order.employee.name : #messages.msg('order.not.assigned')}"
+                                                               readonly/>
+    </p>
     <table class="table table-hover">
         <thead>
         <tr class="table-dark">
             <th th:text="id"></th>
             <th th:text="#{object.appliance.name}"></th>
-            <th th:text="#{input.quantity}"></th>
+            <th th:text="#{input.number}"></th>
             <th th:text="#{object.appliance.price}"></th>
             <th th:text="#{object.orderRow.delete}"></th>
         </tr>
@@ -36,13 +39,15 @@
             <td th:text="${row.number}"/>
             <td th:text="${row.amount}"/>
             <td>
-                <div>
-                    <a th:href="@{/orders/{id}/delete/{rowId}(id=${id}, rowId=${row.id})}">
-                    <span class="icon">
-                          <i class="fa fa-minus"></i>
-                    </span>
-                    </a>
-                </div>
+
+                <form th:action="@{'/orders/'+${id} + '/delete/' + ${row.id}}" method="post" style="display:inline;">
+                    <div th:insert="~{blocks/csrf :: csrf-token}"></div>
+                    <button type="submit"
+                            class="btn p-0 m-0 border-0 bg-transparent text-danger"
+                            title="Delete">
+                        <i class="fa fa-minus"></i>
+                    </button>
+                </form>
             </td>
 
 
@@ -50,9 +55,14 @@
         </tbody>
     </table>
     <div>
-        <a class="btn btn-primary" th:href="@{choice-appliance}" th:text="#{button.add}">
-            <i class="fa fa-plus-square-o"></i>
-        </a>
+        <form th:action="@{'/orders/'+${order.id} + '/choice-appliance'}" method="post" style="display:inline;">
+            <div th:insert="~{blocks/csrf :: csrf-token}"></div>
+            <button type="submit"
+                    class="btn btn-primary"
+                    th:text="#{button.add}">
+                <i class="fa fa-plus-square-o"></i>
+            </button>
+        </form>
     </div>
 </div>
 
