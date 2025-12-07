@@ -1,0 +1,175 @@
+package com.epam.rd.autocode.assessment.appliances.service;
+
+import com.epam.rd.autocode.assessment.appliances.dto.common.ManufacturerDTO;
+import com.epam.rd.autocode.assessment.appliances.exception.CannotDeleteManufacturerException;
+import com.epam.rd.autocode.assessment.appliances.exception.ManufacturerNotFoundException;
+import com.epam.rd.autocode.assessment.appliances.exception.NonUniqueManufacturerException;
+import com.epam.rd.autocode.assessment.appliances.mapper.ManufacturerMapper;
+import com.epam.rd.autocode.assessment.appliances.model.Manufacturer;
+import com.epam.rd.autocode.assessment.appliances.repository.ApplianceRepository;
+import com.epam.rd.autocode.assessment.appliances.repository.ManufacturerRepository;
+import com.epam.rd.autocode.assessment.appliances.service.impl.ManufacturerServiceImpl;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
+
+import java.util.List;
+import java.util.Optional;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+@ExtendWith(MockitoExtension.class)
+class ManufacturerServiceImplTest {
+    private static final long id = 1L;
+    private static final long id2 = 2L;
+    private static final String NAME = "Sony";
+    private static final String NAME2 = "Samsung";
+
+    @Mock
+    private ManufacturerRepository repository;
+
+    @Mock
+    private ManufacturerMapper mapper;
+
+    @Mock
+    private ApplianceRepository applianceRepository;
+
+    @InjectMocks
+    private ManufacturerServiceImpl manufacturerService;
+
+    @Test
+    void getAll() {
+        final Manufacturer first = new Manufacturer(id, NAME);
+        final Manufacturer second = new Manufacturer(id2, NAME2);
+        final ManufacturerDTO firstDto = new ManufacturerDTO();
+        final ManufacturerDTO secondDto = new ManufacturerDTO();
+
+        when(repository.findAll()).thenReturn(List.of(first, second));
+        when(mapper.toDTO(first)).thenReturn(firstDto);
+        when(mapper.toDTO(second)).thenReturn(secondDto);
+
+        final List<ManufacturerDTO> actual = manufacturerService.getAll();
+
+        assertEquals(List.of(firstDto, secondDto), actual);
+        verify(repository).findAll();
+        verify(mapper).toDTO(first);
+        verify(mapper).toDTO(second);
+    }
+
+    @Test
+    void getPaginated() {
+        final Manufacturer manufacturer = new Manufacturer(id, NAME);
+        final ManufacturerDTO dto = new ManufacturerDTO();
+        final PageRequest request = PageRequest.of(0, 4);
+        final Page<Manufacturer> page = new PageImpl<>(List.of(manufacturer));
+
+        when(repository.findAll(request)).thenReturn(page);
+        when(mapper.toDTO(manufacturer)).thenReturn(dto);
+
+        final Page<ManufacturerDTO> actual = manufacturerService.getPaginated(request.getPageNumber(), request.getPageSize());
+
+        assertEquals(List.of(dto), actual.getContent());
+        verify(repository).findAll(request);
+        verify(mapper).toDTO(manufacturer);
+    }
+
+    @Test
+    void getById() {
+        final Manufacturer manufacturer = new Manufacturer(id, NAME);
+        final ManufacturerDTO dto = new ManufacturerDTO();
+
+        when(repository.findById(id)).thenReturn(Optional.of(manufacturer));
+        when(mapper.toDTO(manufacturer)).thenReturn(dto);
+
+        final ManufacturerDTO actual = manufacturerService.getById(id);
+
+        assertEquals(dto, actual);
+        verify(repository).findById(id);
+        verify(mapper).toDTO(manufacturer);
+    }
+
+    @Test
+    void getByIdThrowsWhenNotExists() {
+        when(repository.findById(id)).thenReturn(Optional.empty());
+
+        assertThrows(ManufacturerNotFoundException.class, () -> manufacturerService.getById(id));
+        verify(repository).findById(id);
+        verifyNoInteractions(mapper);
+    }
+
+    @Test
+    void saveThrowsWhenNameExists() {
+        final ManufacturerDTO dto = new ManufacturerDTO();
+        dto.setName(NAME);
+
+        when(repository.existsByName(NAME)).thenReturn(true);
+
+        assertThrows(NonUniqueManufacturerException.class, () -> manufacturerService.save(dto));
+        verify(repository).existsByName(NAME);
+        verify(repository, never()).save(any());
+    }
+
+    @Test
+    void saveManufacturer() {
+        final ManufacturerDTO dto = new ManufacturerDTO();
+        dto.setName(NAME);
+        final Manufacturer entity = new Manufacturer(id, NAME);
+
+        when(repository.existsByName(NAME)).thenReturn(false);
+        when(mapper.toEntity(dto)).thenReturn(entity);
+
+        manufacturerService.save(dto);
+
+        verify(repository).existsByName(NAME);
+        verify(mapper).toEntity(dto);
+        verify(repository).save(entity);
+    }
+
+    @Test
+    void deleteThrowsWhenHasAppliances() {
+        when(repository.existsById(id)).thenReturn(true);
+        when(applianceRepository.existsByManufacturerId(id)).thenReturn(true);
+
+        assertThrows(CannotDeleteManufacturerException.class, () -> manufacturerService.delete(id));
+        verify(repository).existsById(id);
+        verify(applianceRepository).existsByManufacturerId(id);
+        verify(repository, never()).deleteById(anyLong());
+    }
+
+    @Test
+    void deleteManufacturer() {
+        when(repository.existsById(id)).thenReturn(true);
+        when(applianceRepository.existsByManufacturerId(id)).thenReturn(false);
+
+        manufacturerService.delete(id);
+
+        verify(repository).existsById(id);
+        verify(applianceRepository).existsByManufacturerId(id);
+        verify(repository).deleteById(id);
+    }
+
+    @Test
+    void deleteThrowsWhenMissing() {
+        when(repository.existsById(id)).thenReturn(false);
+
+        assertThrows(ManufacturerNotFoundException.class, () -> manufacturerService.delete(id));
+        verify(repository).existsById(id);
+        verify(repository, never()).deleteById(anyLong());
+    }
+
+    @Test
+    void existsToRepository() {
+        when(repository.existsById(id)).thenReturn(true);
+
+        final boolean actual = manufacturerService.exists(id);
+
+        assertTrue(actual);
+        verify(repository).existsById(id);
+    }
+}
