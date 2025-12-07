@@ -29,7 +29,7 @@ public class ApplianceController extends BaseController {
             Model model) {
         Page<ApplianceResponse> appliances = applianceService.getPaginated(page, size);
 
-        model.addAttribute("appliances", applianceService.getPaginated(page, size));
+        model.addAttribute("appliances", appliances);
         model.addAttribute("currPage", page);
         model.addAttribute("totalPages", appliances.getTotalPages());
         model.addAttribute("size", size);
