@@ -24,5 +24,9 @@ public interface OrderService {
 
     void addOrderRow(Long id, Long applianceId, Long quantity, BigDecimal price);
 
-    Page<OrderResponse> getByClientEmail(String username, int page, int size);
+    Page<OrderResponse> getByClientEmailPaginated(String username, int page, int size);
+
+    void assign(Long id, Long employeeId);
+
+    Page<OrderResponse> getByEmployeeEmailPaginated(String email, int page, int size);
 }

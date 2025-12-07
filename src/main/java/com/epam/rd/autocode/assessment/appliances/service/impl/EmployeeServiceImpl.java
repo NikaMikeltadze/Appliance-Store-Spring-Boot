@@ -3,11 +3,13 @@ package com.epam.rd.autocode.assessment.appliances.service.impl;
 import com.epam.rd.autocode.assessment.appliances.aspect.LogQuery;
 import com.epam.rd.autocode.assessment.appliances.dto.request.EmployeeRequest;
 import com.epam.rd.autocode.assessment.appliances.dto.response.EmployeeResponse;
+import com.epam.rd.autocode.assessment.appliances.exception.CanNotDeleteEmployeeException;
 import com.epam.rd.autocode.assessment.appliances.exception.EmployeeNotFoundException;
 import com.epam.rd.autocode.assessment.appliances.mapper.EmployeeMapper;
 import com.epam.rd.autocode.assessment.appliances.repository.EmployeeRepository;
 import com.epam.rd.autocode.assessment.appliances.service.EmployeeService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -59,7 +61,11 @@ public class EmployeeServiceImpl implements EmployeeService {
     @LogQuery("Delete EmployeeResponse By ID")
     public void delete(Long id) {
         if (employeeRepository.existsById(id)) {
-            employeeRepository.deleteById(id);
+            try {
+                employeeRepository.deleteById(id);
+            } catch (DataIntegrityViolationException ex) {
+                throw new CanNotDeleteEmployeeException(id);
+            }
         } else {
             throw new EmployeeNotFoundException(id, "delete");
         }

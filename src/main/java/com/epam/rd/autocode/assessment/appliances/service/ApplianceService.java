@@ -16,4 +16,5 @@ public interface ApplianceService {
     void save(ApplianceRequest appliance);
 
     void delete(Long id);
+
 }

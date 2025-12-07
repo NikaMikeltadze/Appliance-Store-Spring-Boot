@@ -1,7 +1,6 @@
 package com.epam.rd.autocode.assessment.appliances.advice;
 
-import com.epam.rd.autocode.assessment.appliances.exception.NonUniqueManufacturerException;
-import com.epam.rd.autocode.assessment.appliances.exception.ActionOnNonExistingEntityException;
+import com.epam.rd.autocode.assessment.appliances.exception.*;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -32,6 +31,26 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(IllegalStateException.class)
     public String handleIllegalStateException(IllegalStateException exception, Model model) {
         model.addAttribute("message", exception.getMessage());
+        return "error/409";
+    }
+
+    @ExceptionHandler(CannotDeleteManufacturerException.class)
+    public String handleCannotDeleteManufacturer(
+            CannotDeleteManufacturerException ex, Model model) {
+
+        model.addAttribute("message", ex.getMessage());
+        return "error/409";
+    }
+
+    @ExceptionHandler(CanNotDeleteEmployeeException.class)
+    public String handleEmployeeDeleteError(CanNotDeleteEmployeeException ex, Model model) {
+        model.addAttribute("message", ex.getMessage());
+        return "error/409";
+    }
+
+    @ExceptionHandler(CanNotDeleteAppliance.class)
+    public String handleEmployeeDeleteError(CanNotDeleteAppliance ex, Model model) {
+        model.addAttribute("message", ex.getMessage());
         return "error/409";
     }
 

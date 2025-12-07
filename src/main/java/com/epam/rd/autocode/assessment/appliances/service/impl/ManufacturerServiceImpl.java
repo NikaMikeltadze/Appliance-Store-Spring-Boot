@@ -2,9 +2,11 @@ package com.epam.rd.autocode.assessment.appliances.service.impl;
 
 import com.epam.rd.autocode.assessment.appliances.aspect.LogQuery;
 import com.epam.rd.autocode.assessment.appliances.dto.common.ManufacturerDTO;
+import com.epam.rd.autocode.assessment.appliances.exception.CannotDeleteManufacturerException;
 import com.epam.rd.autocode.assessment.appliances.exception.ManufacturerNotFoundException;
 import com.epam.rd.autocode.assessment.appliances.exception.NonUniqueManufacturerException;
 import com.epam.rd.autocode.assessment.appliances.mapper.ManufacturerMapper;
+import com.epam.rd.autocode.assessment.appliances.repository.ApplianceRepository;
 import com.epam.rd.autocode.assessment.appliances.repository.ManufacturerRepository;
 import com.epam.rd.autocode.assessment.appliances.service.ManufacturerService;
 import lombok.RequiredArgsConstructor;
@@ -21,6 +23,7 @@ import java.util.stream.Collectors;
 public class ManufacturerServiceImpl implements ManufacturerService {
     private final ManufacturerRepository repository;
     private final ManufacturerMapper mapper;
+    private final ApplianceRepository applianceRepository;
 
 
     @Override
@@ -62,6 +65,10 @@ public class ManufacturerServiceImpl implements ManufacturerService {
     @PreAuthorize("hasRole('ADMIN')")
     public void delete(Long id) {
         if (repository.existsById(id)) {
+            if (applianceRepository.existsByManufacturerId(id)) {
+                throw new CannotDeleteManufacturerException("Manufacturer has appliances");
+            }
+
             repository.deleteById(id);
         } else {
             throw new ManufacturerNotFoundException(id, "delete");

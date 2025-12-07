@@ -2,6 +2,7 @@ package com.epam.rd.autocode.assessment.appliances.mapper;
 
 import com.epam.rd.autocode.assessment.appliances.dto.request.ApplianceRequest;
 import com.epam.rd.autocode.assessment.appliances.dto.response.ApplianceResponse;
+import com.epam.rd.autocode.assessment.appliances.exception.ManufacturerNotFoundException;
 import com.epam.rd.autocode.assessment.appliances.model.Appliance;
 import com.epam.rd.autocode.assessment.appliances.repository.ManufacturerRepository;
 import lombok.RequiredArgsConstructor;
@@ -17,7 +18,7 @@ public class ApplianceMapper {
 
     public Appliance toEntity(ApplianceRequest applianceRequest) {
         Appliance appliance = modelMapper.map(applianceRequest, Appliance.class);
-        appliance.setManufacturer(manufacturerRepository.findById(applianceRequest.getManufacturerId()).orElse(null));
+        appliance.setManufacturer(manufacturerRepository.findById(applianceRequest.getManufacturerId()).orElseThrow(() -> new ManufacturerNotFoundException(applianceRequest.getManufacturerId(), "find")));
 
         return appliance;
     }

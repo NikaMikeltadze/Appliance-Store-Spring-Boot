@@ -69,4 +69,9 @@ public class ClientServiceImpl implements ClientService {
             throw new ClientNotFoundException(id, "delete");
         }
     }
+
+    @Override
+    public ClientResponse getByEmail(String email) {
+        return clientRepository.findByEmail(email).map(mapper::toResponse).orElseThrow(() -> new ClientNotFoundException(email, "find"));
+    }
 }

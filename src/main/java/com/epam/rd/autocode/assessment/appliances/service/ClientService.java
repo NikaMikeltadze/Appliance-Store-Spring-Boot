@@ -16,4 +16,6 @@ public interface ClientService {
     void save(ClientRequest client);
 
     void delete(Long id);
+
+    ClientResponse getByEmail(String email);
 }

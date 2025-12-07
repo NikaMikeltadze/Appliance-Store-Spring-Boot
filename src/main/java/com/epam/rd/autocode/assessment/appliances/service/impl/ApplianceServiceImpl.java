@@ -4,11 +4,13 @@ import com.epam.rd.autocode.assessment.appliances.aspect.LogQuery;
 import com.epam.rd.autocode.assessment.appliances.dto.request.ApplianceRequest;
 import com.epam.rd.autocode.assessment.appliances.dto.response.ApplianceResponse;
 import com.epam.rd.autocode.assessment.appliances.exception.ApplianceNotFoundException;
+import com.epam.rd.autocode.assessment.appliances.exception.CanNotDeleteAppliance;
 import com.epam.rd.autocode.assessment.appliances.mapper.ApplianceMapper;
 import com.epam.rd.autocode.assessment.appliances.model.Appliance;
 import com.epam.rd.autocode.assessment.appliances.repository.ApplianceRepository;
 import com.epam.rd.autocode.assessment.appliances.service.ApplianceService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
@@ -26,7 +28,7 @@ public class ApplianceServiceImpl implements ApplianceService {
     private final ApplianceMapper mapper;
 
     @Override
-    @PreAuthorize("hasAnyRole('ADMIN','EMPLOYEE')")
+    @PreAuthorize("hasAnyRole('ADMIN','EMPLOYEE','CLIENT')")
     @LogQuery("Get All ApplianceResponse")
     public List<ApplianceResponse> getAll() {
         return repository.findAll()
@@ -62,7 +64,11 @@ public class ApplianceServiceImpl implements ApplianceService {
     @LogQuery("Delete Appliance by ID")
     public void delete(Long id) {
         if (repository.existsById(id)) {
-            repository.deleteById(id);
+            try {
+                repository.deleteById(id);
+            } catch (DataIntegrityViolationException ex) {
+                throw new CanNotDeleteAppliance(id);
+            }
         } else {
             throw new ApplianceNotFoundException(id, "delete");
         }

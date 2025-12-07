@@ -12,8 +12,8 @@ import java.util.Optional;
 public class OrderSecurity {
     private final OrdersRepository ordersRepository;
 
-    public boolean isOwner(Long id, String username) {
-        Optional<Orders> order = ordersRepository.findById(id);
-        return order.isPresent() && order.get().getClient().getName().equals(username);
+    public boolean isOwnerOfOrder(Long orderId, String username) {
+        Optional<Orders> order = ordersRepository.findById(orderId);
+        return order.isPresent() && order.get().getClient().getEmail().equals(username);
     }
 }
