@@ -1,64 +1,50 @@
-# Appliance store test(Spring Boot)
-
-The purpose of this exercise is to check your knowledge and understanding Spring Boot technology.
-
-Duration: **15** hour
+# Appliance store (Spring Boot)
 
 ## Description
+A Spring Boot web app for an online appliance store. Users can browse products, place orders, and manage their cart. Employees handle order approvals and client management, while admins have full control over everything.
 
-In this exercise, you will implement an "Appliances shop" using Spring Boot.
-Your application has to imitate work of an online shop.
-
-Employees should be able to do the following:
-1. show every table;
-2. add, correct, and delete `Employee`, `Client`, `Appliance`, `Manufacturer`;
-3. approve orders.
-
-Clients and employees should be able to do the following:
-1. have navigation and provide access for permitted elements front-end;
-2. add, correct, and delete orders.
-
-Users must be able to work in two languages(native and English). 
+Built with Spring Security for role-based access (admin/employee/client), JPA for data persistence, and Thymeleaf for the frontend. Supports English and Georgian languages. Includes proper validation, error handling, logging, and tests.
 
 The class diagram of the Domain model is shown in the figure below:
 ![img.png](img.png)
 
-Your application must implement next layers:
-* Repository - work with necessary entities (JPA);
-* Service - contains business logic your application;
-* Controller - is front end your application. 
 
-### Requirements:
-* Use a skeleton application;
-* Use H2 database to realisation storage;
-* Use annotations to describe DB entities. List of entities:
-  * `User`;
-  * `Client`;
-  * `Employee`;
-  * `Manufacturer`;
-  * `Appliance`;
-  * `Order`;
-  * `OrderRow`.
-* Use Spring JPA technology;
-* Use Spring Security;
-* Implement internationalization and localization in controllers;
-* Implement validation for the Domain model and controllers.
+# Features
 
-### Would be nice
-* to use logging;
-* to implement pagination and sorting in controllers;
-* to explore other Spring technologies;
-* to write tests for controllers and services.
+## Role-based Access
 
-### Recommendations
-* Use `Lombok`
-* Implement In-Memory Authentication(Spring Security).
-* You have files with initial data, but you can use other data.
-  To load initial data, use
-  `spring.sql.init.data-locations=classpath:manufacturer.sql, classpath:client.sql, classpath:employee.sql, classpath:appliance.sql`
-  in `application.properties`.
-* Files with initial data located `resources`. The list of files includes `manufacturer.sql`, `client.sql`, `employee.sql`, `appliance.sql`.
-* Additionally, you may to using files to frond-end from `resources\templates\**`, or use yourself front-end.  
-* If you do not have enough time to implement all the requirements, you can choose to implement only part of the functionality. For example, you can focus on add, delete, and update for employees and not implement them for clients.
+**Admin:** Full CRUD operations on all entities. Order management system with ability to approve orders and assign them
+to employees.
 
-Good luck. You have only 15 hours
+**Employee:** Can approve/disapprove orders, manually manage orders/orderRows, view and manage only their assigned
+clients.
+
+**Client:** Can create orders, add appliances to orderRows, view order totals and approval status. Deleting an order
+removes all associated orderRows. Deleting a client with existing orders is not permitted. Deleting a manufacturer with
+existing orders/products is not permitted.
+
+## Authentication & Authorization
+
+- Role-based authorization with Spring Security (ADMIN, EMPLOYEE, CLIENT)
+- Custom security expressions and method-level security
+- Password hashing with BCryptPasswordEncoder
+- Database-backed authorization
+- Thymeleaf-Spring Security integration for conditional UI
+- CSRF protection on all POST requests
+
+## AOP Logging
+
+- Service-layer operation logging
+- Controller entry/exit point logging
+- Database query logging
+- Custom logging annotations
+
+## Other Features
+
+- **Lombok** reduces boilerplate code
+- **i18n—** English and Georgian language support
+- **DTOs & Model Mapping** safe object conversion with ModelMapper, Jakarta Bean Validation
+- **Exception Handling—** ControllerAdvice with custom error pages
+- **Testing** JUnit and Mockito
+- **Pagination & Sorting**
+- **Clean JPA entity relationships**
