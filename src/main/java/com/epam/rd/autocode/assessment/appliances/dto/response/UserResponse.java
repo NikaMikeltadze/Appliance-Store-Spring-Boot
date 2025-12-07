@@ -6,7 +6,6 @@ import lombok.NoArgsConstructor;
 
 @Data
 @NoArgsConstructor
-@AllArgsConstructor
 public class UserResponse {
     private Long id;
 
@@ -19,6 +18,4 @@ public class UserResponse {
         this.name = name;
         this.email = email;
     }
-
-    private String password;
 }

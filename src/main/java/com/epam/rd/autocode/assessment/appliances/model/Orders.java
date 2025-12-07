@@ -24,10 +24,8 @@ public class Orders {
     @JoinColumn(name = "client_id")
     private Client client;
 
-
-    @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true)
-    @EqualsAndHashCode.Exclude
-    @ToString.Exclude
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+    @JoinColumn(name = "order_id")
     private Set<OrderRow> orderRowSet = new HashSet<>();
 
     @Column(nullable = false)

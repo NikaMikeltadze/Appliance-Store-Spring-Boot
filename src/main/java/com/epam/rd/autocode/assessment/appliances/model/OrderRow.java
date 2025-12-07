@@ -17,12 +17,6 @@ public class OrderRow {
     private Long id;
 
     @ManyToOne
-    @JoinColumn(name = "order_id")
-    @EqualsAndHashCode.Exclude
-    @ToString.Exclude
-    private Orders order;
-
-    @ManyToOne
     @JoinColumn(name = "appliance_id")
     private Appliance appliance;
 
