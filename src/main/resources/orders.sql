@@ -1,0 +1,17 @@
+INSERT INTO orders (approved, client_id, employee_id)
+VALUES (FALSE, 1, 1),
+       (TRUE, 1, 2),
+       (FALSE, 2, 1),
+       (TRUE, 2, 3),
+       (FALSE, 3, 4),
+       (TRUE, 3, 5),
+       (FALSE, 4, 2),
+       (TRUE, 4, 6),
+       (FALSE, 5, 3),
+       (TRUE, 5, 1),
+       (FALSE, 6, 4),
+       (TRUE, 6, 5),
+       (FALSE, 7, 2),
+       (TRUE, 7, 6),
+       (FALSE, 8, 3),
+       (TRUE, 8, 4);
