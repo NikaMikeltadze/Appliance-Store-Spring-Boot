@@ -8,6 +8,7 @@ import org.springframework.web.servlet.NoHandlerFoundException;
 
 @ControllerAdvice
 public class GlobalExceptionHandler {
+    private static final String MESSAGE = "message";
 
     @ExceptionHandler(NoHandlerFoundException.class)
     public String handleInvalidUrl(NoHandlerFoundException ex, Model model) {
@@ -18,19 +19,19 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(ActionOnNonExistingEntityException.class)
     public String handeActionOnNonExistingEntityException(ActionOnNonExistingEntityException exception, Model model) {
-        model.addAttribute("message", exception.getMessage());
+        model.addAttribute(MESSAGE, exception.getMessage());
         return "error/404";
     }
 
     @ExceptionHandler(NonUniqueManufacturerException.class)
     public String handleManufacturerAlreadyExistsException(NonUniqueManufacturerException exception, Model model) {
-        model.addAttribute("message", exception.getMessage());
+        model.addAttribute(MESSAGE, exception.getMessage());
         return "error/409";
     }
 
     @ExceptionHandler(IllegalStateException.class)
     public String handleIllegalStateException(IllegalStateException exception, Model model) {
-        model.addAttribute("message", exception.getMessage());
+        model.addAttribute(MESSAGE, exception.getMessage());
         return "error/409";
     }
 
@@ -38,19 +39,19 @@ public class GlobalExceptionHandler {
     public String handleCannotDeleteManufacturer(
             CannotDeleteManufacturerException ex, Model model) {
 
-        model.addAttribute("message", ex.getMessage());
+        model.addAttribute(MESSAGE, ex.getMessage());
         return "error/409";
     }
 
     @ExceptionHandler(CanNotDeleteEmployeeException.class)
     public String handleEmployeeDeleteError(CanNotDeleteEmployeeException ex, Model model) {
-        model.addAttribute("message", ex.getMessage());
+        model.addAttribute(MESSAGE, ex.getMessage());
         return "error/409";
     }
 
     @ExceptionHandler(CanNotDeleteAppliance.class)
     public String handleEmployeeDeleteError(CanNotDeleteAppliance ex, Model model) {
-        model.addAttribute("message", ex.getMessage());
+        model.addAttribute(MESSAGE, ex.getMessage());
         return "error/409";
     }
 

@@ -52,7 +52,9 @@ public class OrdersController extends BaseController {
         model.addAttribute("currPage", page);
         model.addAttribute("totalPages", orders.getTotalPages());
         model.addAttribute("size", size);
-        if (isAdmin) model.addAttribute("employees", employeeService.getAll());
+        if (isAdmin) {
+            model.addAttribute("employees", employeeService.getAll());
+        }
         return "order/orders";
     }
 
