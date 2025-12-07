@@ -26,8 +26,8 @@ import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 class ClientServiceImplTest {
-    private static final long id = 1L;
-    private static final long id2 = 2L;
+    private static final long ID = 1L;
+    private static final long ID_2 = 2L;
     private static final String NAME = "Test";
     private static final String EMAIL = "test@gmail.com";
     private static final String ANOTHER_EMAIL = "test2@gmail.com";
@@ -48,8 +48,8 @@ class ClientServiceImplTest {
 
     @Test
     void getAll() {
-        final Client first = new Client(id, NAME, EMAIL, PASSWORD, CARD);
-        final Client second = new Client(id2, NAME, ANOTHER_EMAIL, PASSWORD, CARD);
+        final Client first = new Client(ID, NAME, EMAIL, PASSWORD, CARD);
+        final Client second = new Client(ID_2, NAME, ANOTHER_EMAIL, PASSWORD, CARD);
         final ClientResponse firstResponse = new ClientResponse();
         final ClientResponse secondResponse = new ClientResponse();
 
@@ -67,7 +67,7 @@ class ClientServiceImplTest {
 
     @Test
     void getPaginated() {
-        final Client client = new Client(id, NAME, EMAIL, PASSWORD, CARD);
+        final Client client = new Client(ID, NAME, EMAIL, PASSWORD, CARD);
         final ClientResponse response = new ClientResponse();
         final PageRequest request = PageRequest.of(0, 2);
         final Page<Client> page = new PageImpl<>(List.of(client));
@@ -84,32 +84,32 @@ class ClientServiceImplTest {
 
     @Test
     void getById() {
-        final Client client = new Client(id, NAME, EMAIL, PASSWORD, CARD);
+        final Client client = new Client(ID, NAME, EMAIL, PASSWORD, CARD);
         final ClientResponse response = new ClientResponse();
 
-        when(clientRepository.findById(id)).thenReturn(Optional.of(client));
+        when(clientRepository.findById(ID)).thenReturn(Optional.of(client));
         when(mapper.toResponse(client)).thenReturn(response);
 
-        final ClientResponse actual = clientService.getById(id);
+        final ClientResponse actual = clientService.getById(ID);
 
         assertEquals(response, actual);
-        verify(clientRepository).findById(id);
+        verify(clientRepository).findById(ID);
         verify(mapper).toResponse(client);
     }
 
     @Test
     void getByIdThrowsWhenNotExists() {
-        when(clientRepository.findById(id)).thenReturn(Optional.empty());
+        when(clientRepository.findById(ID)).thenReturn(Optional.empty());
 
-        assertThrows(ClientNotFoundException.class, () -> clientService.getById(id));
-        verify(clientRepository).findById(id);
+        assertThrows(ClientNotFoundException.class, () -> clientService.getById(ID));
+        verify(clientRepository).findById(ID);
         verifyNoInteractions(mapper);
     }
 
     @Test
     void saveClient() {
         final ClientRequest request = new ClientRequest(NAME, EMAIL, PASSWORD, CARD);
-        final Client entity = new Client(id, NAME, EMAIL, PASSWORD, CARD);
+        final Client entity = new Client(ID, NAME, EMAIL, PASSWORD, CARD);
 
         when(mapper.toEntity(request)).thenReturn(entity);
 
@@ -121,10 +121,10 @@ class ClientServiceImplTest {
 
     @Test
     void deleteThrowsWhenClientHasOrders() {
-        when(ordersRepository.existsByClient_Id(id)).thenReturn(true);
+        when(ordersRepository.existsByClient_Id(ID)).thenReturn(true);
 
-        assertThrows(IllegalStateException.class, () -> clientService.delete(id));
-        verify(ordersRepository).existsByClient_Id(id);
+        assertThrows(IllegalStateException.class, () -> clientService.delete(ID));
+        verify(ordersRepository).existsByClient_Id(ID);
         verifyNoInteractions(mapper);
         verify(clientRepository, never()).existsById(anyLong());
         verify(clientRepository, never()).deleteById(anyLong());
@@ -132,30 +132,30 @@ class ClientServiceImplTest {
 
     @Test
     void deleteClient() {
-        when(ordersRepository.existsByClient_Id(id)).thenReturn(false);
-        when(clientRepository.existsById(id)).thenReturn(true);
+        when(ordersRepository.existsByClient_Id(ID)).thenReturn(false);
+        when(clientRepository.existsById(ID)).thenReturn(true);
 
-        clientService.delete(id);
+        clientService.delete(ID);
 
-        verify(ordersRepository).existsByClient_Id(id);
-        verify(clientRepository).existsById(id);
-        verify(clientRepository).deleteById(id);
+        verify(ordersRepository).existsByClient_Id(ID);
+        verify(clientRepository).existsById(ID);
+        verify(clientRepository).deleteById(ID);
     }
 
     @Test
     void deleteClientThrowsWhenNotExists() {
-        when(ordersRepository.existsByClient_Id(id)).thenReturn(false);
-        when(clientRepository.existsById(id)).thenReturn(false);
+        when(ordersRepository.existsByClient_Id(ID)).thenReturn(false);
+        when(clientRepository.existsById(ID)).thenReturn(false);
 
-        assertThrows(ClientNotFoundException.class, () -> clientService.delete(id));
-        verify(ordersRepository).existsByClient_Id(id);
-        verify(clientRepository).existsById(id);
+        assertThrows(ClientNotFoundException.class, () -> clientService.delete(ID));
+        verify(ordersRepository).existsByClient_Id(ID);
+        verify(clientRepository).existsById(ID);
         verify(clientRepository, never()).deleteById(anyLong());
     }
 
     @Test
     void getByEmail() {
-        final Client client = new Client(id, NAME, EMAIL, PASSWORD, CARD);
+        final Client client = new Client(ID, NAME, EMAIL, PASSWORD, CARD);
         final ClientResponse response = new ClientResponse();
 
         when(clientRepository.findByEmail(EMAIL)).thenReturn(Optional.of(client));

@@ -15,7 +15,7 @@ import static org.mockito.Mockito.when;
 @ExtendWith(MockitoExtension.class)
 public class OrderRowSecurityTest {
 
-    private static final long orderRowId = 1L;
+    private static final long ORDER_ROW_ID = 1L;
     private static final String EMAIL = "user1@gmail.com";
     private static final String OTHER_EMAIL = "user2@gmail.com";
 
@@ -27,28 +27,28 @@ public class OrderRowSecurityTest {
 
     @Test
     void isOwnerTrue() {
-        when(repository.findClientNameByOrderRowId(orderRowId)).thenReturn(EMAIL);
-        boolean result = orderRowSecurity.isOwnerOfOrderRow(orderRowId, EMAIL);
+        when(repository.findClientNameByOrderRowId(ORDER_ROW_ID)).thenReturn(EMAIL);
+        boolean result = orderRowSecurity.isOwnerOfOrderRow(ORDER_ROW_ID, EMAIL);
 
         assertTrue(result);
-        verify(repository).findClientNameByOrderRowId(orderRowId);
+        verify(repository).findClientNameByOrderRowId(ORDER_ROW_ID);
     }
 
     @Test
     void isOwnerFalse() {
-        when(repository.findClientNameByOrderRowId(orderRowId)).thenReturn(OTHER_EMAIL);
-        boolean result = orderRowSecurity.isOwnerOfOrderRow(orderRowId, EMAIL);
+        when(repository.findClientNameByOrderRowId(ORDER_ROW_ID)).thenReturn(OTHER_EMAIL);
+        boolean result = orderRowSecurity.isOwnerOfOrderRow(ORDER_ROW_ID, EMAIL);
 
         assertFalse(result);
-        verify(repository).findClientNameByOrderRowId(orderRowId);
+        verify(repository).findClientNameByOrderRowId(ORDER_ROW_ID);
     }
 
     @Test
     void isOwnerNullFalse() {
-        when(repository.findClientNameByOrderRowId(orderRowId)).thenReturn(null);
-        boolean result = orderRowSecurity.isOwnerOfOrderRow(orderRowId, EMAIL);
+        when(repository.findClientNameByOrderRowId(ORDER_ROW_ID)).thenReturn(null);
+        boolean result = orderRowSecurity.isOwnerOfOrderRow(ORDER_ROW_ID, EMAIL);
 
         assertFalse(result);
-        verify(repository).findClientNameByOrderRowId(orderRowId);
+        verify(repository).findClientNameByOrderRowId(ORDER_ROW_ID);
     }
 }

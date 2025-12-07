@@ -32,8 +32,8 @@ import static org.mockito.Mockito.*;
 @ExtendWith(MockitoExtension.class)
 class OrdersControllerTest {
 
-    private static final long id = 1L;
-    private static final long employeeId = 2L;
+    private static final long ID = 1L;
+    private static final long EMPLOYEE_ID = 2L;
     private static final String EMAIL = "mail@test.com";
 
     @Mock
@@ -96,7 +96,7 @@ class OrdersControllerTest {
 
     @Test
     void addOrder() {
-        when(clientService.getByEmail(EMAIL)).thenReturn(new com.epam.rd.autocode.assessment.appliances.dto.response.ClientResponse(id, null, EMAIL, null));
+        when(clientService.getByEmail(EMAIL)).thenReturn(new com.epam.rd.autocode.assessment.appliances.dto.response.ClientResponse(ID, null, EMAIL, null));
         when(authentication.getName()).thenReturn(EMAIL);
 
         String view = controller.addOrder(authentication);
@@ -107,38 +107,38 @@ class OrdersControllerTest {
 
     @Test
     void delete() {
-        String view = controller.delete(id);
+        String view = controller.delete(ID);
 
         assertEquals("redirect:/orders", view);
-        verify(orderService).delete(id);
+        verify(orderService).delete(ID);
     }
 
     @Test
     void approve() {
-        String view = controller.approve(id);
+        String view = controller.approve(ID);
 
         assertEquals("redirect:/orders", view);
-        verify(orderService).approve(id);
+        verify(orderService).approve(ID);
     }
 
     @Test
     void unapprove() {
-        String view = controller.unapprove(id);
+        String view = controller.unapprove(ID);
 
         assertEquals("redirect:/orders", view);
-        verify(orderService).unApprove(id);
+        verify(orderService).unApprove(ID);
     }
 
     @Test
     void edit() {
         Page<OrderRowResponse> page = new PageImpl<>(List.of(new OrderRowResponse()), PageRequest.of(0, 10), 1);
-        when(orderRowService.getByOrderId(id, 0, 10)).thenReturn(page);
-        when(orderService.getById(id)).thenReturn(new OrderResponse());
-        String view = controller.edit(id, 0, 10, model);
+        when(orderRowService.getByOrderId(ID, 0, 10)).thenReturn(page);
+        when(orderService.getById(ID)).thenReturn(new OrderResponse());
+        String view = controller.edit(ID, 0, 10, model);
 
         assertEquals("order/editOrder", view);
-        verify(orderRowService).getByOrderId(id, 0, 10);
-        verify(model).addAttribute("order", orderService.getById(id));
+        verify(orderRowService).getByOrderId(ID, 0, 10);
+        verify(model).addAttribute("order", orderService.getById(ID));
         verify(model).addAttribute("rows", page.getContent());
         verify(model).addAttribute("currPage", 0);
         verify(model).addAttribute("totalPages", page.getTotalPages());
@@ -147,18 +147,18 @@ class OrdersControllerTest {
 
     @Test
     void removeOrderRow() {
-        String view = controller.removeOrderRow(id, employeeId);
+        String view = controller.removeOrderRow(ID, EMPLOYEE_ID);
         assertEquals("redirect:/orders", view);
-        verify(orderRowService).delete(id, employeeId);
+        verify(orderRowService).delete(ID, EMPLOYEE_ID);
     }
 
     @Test
     void choiceAppliance() {
         when(applianceService.getAll()).thenReturn(List.of());
-        String view = controller.choiceAppliance(id, model);
+        String view = controller.choiceAppliance(ID, model);
 
         assertEquals("order/choiceAppliance", view);
-        verify(model).addAttribute("ordersId", id);
+        verify(model).addAttribute("ordersId", ID);
         verify(model).addAttribute("appliances", List.of());
         verify(model).addAttribute(eq("orderRowRequest"), any(OrderRowRequest.class));
     }
@@ -169,11 +169,11 @@ class OrdersControllerTest {
         when(bindingResult.hasErrors()).thenReturn(true);
         when(bindingResult.hasFieldErrors("number")).thenReturn(true);
         when(applianceService.getAll()).thenReturn(List.of());
-        String view = controller.addIntoOrder(id, request, bindingResult, model);
+        String view = controller.addIntoOrder(ID, request, bindingResult, model);
 
         assertEquals("order/choiceAppliance", view);
         verify(model).addAttribute("invalidNumber", true);
-        verify(model).addAttribute("ordersId", id);
+        verify(model).addAttribute("ordersId", ID);
         verify(model).addAttribute("appliances", List.of());
         verify(model).addAttribute("orderRowRequest", request);
         verifyNoInteractions(orderService);
@@ -182,20 +182,20 @@ class OrdersControllerTest {
     @Test
     void addIntoOrderSuccess() {
         OrderRowRequest request = new OrderRowRequest();
-        request.setApplianceId(id);
+        request.setApplianceId(ID);
         request.setNumber(1L);
         request.setAmount(java.math.BigDecimal.ONE);
         when(bindingResult.hasErrors()).thenReturn(false);
-        String view = controller.addIntoOrder(id, request, bindingResult, model);
+        String view = controller.addIntoOrder(ID, request, bindingResult, model);
 
         assertEquals("redirect:/orders", view);
-        verify(orderService).addOrderRow(id, id, 1L, java.math.BigDecimal.ONE);
+        verify(orderService).addOrderRow(ID, ID, 1L, java.math.BigDecimal.ONE);
     }
 
     @Test
     void assignEmployee() {
-        String view = controller.assignEmployee(id, employeeId);
+        String view = controller.assignEmployee(ID, EMPLOYEE_ID);
         assertEquals("redirect:/orders", view);
-        verify(orderService).assign(id, employeeId);
+        verify(orderService).assign(ID, EMPLOYEE_ID);
     }
 }

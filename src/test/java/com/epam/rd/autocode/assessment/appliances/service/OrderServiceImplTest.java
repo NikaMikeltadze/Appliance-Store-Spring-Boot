@@ -9,7 +9,6 @@ import com.epam.rd.autocode.assessment.appliances.model.Appliance;
 import com.epam.rd.autocode.assessment.appliances.model.Employee;
 import com.epam.rd.autocode.assessment.appliances.model.OrderRow;
 import com.epam.rd.autocode.assessment.appliances.model.Orders;
-import com.epam.rd.autocode.assessment.appliances.repository.ApplianceInOrderRepository;
 import com.epam.rd.autocode.assessment.appliances.repository.ApplianceRepository;
 import com.epam.rd.autocode.assessment.appliances.repository.EmployeeRepository;
 import com.epam.rd.autocode.assessment.appliances.repository.OrderRowRepository;
@@ -38,9 +37,9 @@ import static org.mockito.Mockito.*;
 @ExtendWith(MockitoExtension.class)
 class OrderServiceImplTest {
 
-    private static final long orderId = 1L;
-    private static final long employeeId = 3L;
-    private static final long applianceId = 4L;
+    private static final long ORDER_ID = 1L;
+    private static final long EMPLOYEE_ID = 3L;
+    private static final long APPLIANCE_ID = 4L;
     private static final long NUMBER = 2L;
     private static final BigDecimal PRICE = new BigDecimal("3.14");
 
@@ -49,9 +48,6 @@ class OrderServiceImplTest {
 
     @Mock
     private OrderMapper mapper;
-
-    @Mock
-    private ApplianceInOrderRepository applianceInOrderRepository;
 
     @Mock
     private ApplianceRepository applianceRepository;
@@ -67,7 +63,7 @@ class OrderServiceImplTest {
 
     private Orders orderWithRows() {
         Orders orders = new Orders();
-        orders.setId(orderId);
+        orders.setId(ORDER_ID);
         orders.setOrderRowSet(new HashSet<>(List.of(new OrderRow(10L, null, 1L, BigDecimal.ONE))));
         orders.setApproved(false);
         return orders;
@@ -116,22 +112,22 @@ class OrderServiceImplTest {
         final Orders orders = new Orders();
         final OrderResponse response = new OrderResponse();
 
-        when(ordersRepository.findById(orderId)).thenReturn(Optional.of(orders));
+        when(ordersRepository.findById(ORDER_ID)).thenReturn(Optional.of(orders));
         when(mapper.toResponse(orders)).thenReturn(response);
 
-        final OrderResponse actual = orderService.getById(orderId);
+        final OrderResponse actual = orderService.getById(ORDER_ID);
 
         assertEquals(response, actual);
-        verify(ordersRepository).findById(orderId);
+        verify(ordersRepository).findById(ORDER_ID);
         verify(mapper).toResponse(orders);
     }
 
     @Test
     void getByIdThrowsWhenNotExists() {
-        when(ordersRepository.findById(orderId)).thenReturn(Optional.empty());
+        when(ordersRepository.findById(ORDER_ID)).thenReturn(Optional.empty());
 
-        assertThrows(OrderNotFoundException.class, () -> orderService.getById(orderId));
-        verify(ordersRepository).findById(orderId);
+        assertThrows(OrderNotFoundException.class, () -> orderService.getById(ORDER_ID));
+        verify(ordersRepository).findById(ORDER_ID);
         verifyNoInteractions(mapper);
     }
 
@@ -152,75 +148,75 @@ class OrderServiceImplTest {
     void deleteOrder() {
         final Orders orders = orderWithRows();
 
-        when(ordersRepository.existsById(orderId)).thenReturn(true);
-        when(ordersRepository.findById(orderId)).thenReturn(Optional.of(orders));
+        when(ordersRepository.existsById(ORDER_ID)).thenReturn(true);
+        when(ordersRepository.findById(ORDER_ID)).thenReturn(Optional.of(orders));
 
-        orderService.delete(orderId);
+        orderService.delete(ORDER_ID);
 
         assertEquals(0, orders.getOrderRowSet().size());
-        verify(ordersRepository).existsById(orderId);
-        verify(ordersRepository).findById(orderId);
+        verify(ordersRepository).existsById(ORDER_ID);
+        verify(ordersRepository).findById(ORDER_ID);
         verify(ordersRepository).save(orders);
-        verify(ordersRepository).deleteById(orderId);
+        verify(ordersRepository).deleteById(ORDER_ID);
     }
 
     @Test
     void deleteThrowsWhenNotExists() {
-        when(ordersRepository.existsById(orderId)).thenReturn(false);
+        when(ordersRepository.existsById(ORDER_ID)).thenReturn(false);
 
-        assertThrows(OrderNotFoundException.class, () -> orderService.delete(orderId));
-        verify(ordersRepository).existsById(orderId);
+        assertThrows(OrderNotFoundException.class, () -> orderService.delete(ORDER_ID));
+        verify(ordersRepository).existsById(ORDER_ID);
         verify(ordersRepository, never()).deleteById(anyLong());
     }
 
     @Test
     void approveOrder() {
-        when(ordersRepository.existsById(orderId)).thenReturn(true);
+        when(ordersRepository.existsById(ORDER_ID)).thenReturn(true);
 
-        orderService.approve(orderId);
+        orderService.approve(ORDER_ID);
 
-        verify(ordersRepository).existsById(orderId);
-        verify(ordersRepository).approveOrder(orderId);
+        verify(ordersRepository).existsById(ORDER_ID);
+        verify(ordersRepository).approveOrder(ORDER_ID);
     }
 
     @Test
     void approveThrowsWhenNotExists() {
-        when(ordersRepository.existsById(orderId)).thenReturn(false);
+        when(ordersRepository.existsById(ORDER_ID)).thenReturn(false);
 
-        assertThrows(OrderNotFoundException.class, () -> orderService.approve(orderId));
-        verify(ordersRepository).existsById(orderId);
+        assertThrows(OrderNotFoundException.class, () -> orderService.approve(ORDER_ID));
+        verify(ordersRepository).existsById(ORDER_ID);
         verify(ordersRepository, never()).approveOrder(anyLong());
     }
 
     @Test
     void unApproveOrder() {
-        when(ordersRepository.existsById(orderId)).thenReturn(true);
+        when(ordersRepository.existsById(ORDER_ID)).thenReturn(true);
 
-        orderService.unApprove(orderId);
+        orderService.unApprove(ORDER_ID);
 
-        verify(ordersRepository).existsById(orderId);
-        verify(ordersRepository).unApproveOrder(orderId);
+        verify(ordersRepository).existsById(ORDER_ID);
+        verify(ordersRepository).unApproveOrder(ORDER_ID);
     }
 
     @Test
     void unApproveThrowsWhenNotExists() {
-        when(ordersRepository.existsById(orderId)).thenReturn(false);
+        when(ordersRepository.existsById(ORDER_ID)).thenReturn(false);
 
-        assertThrows(OrderNotFoundException.class, () -> orderService.unApprove(orderId));
-        verify(ordersRepository).existsById(orderId);
+        assertThrows(OrderNotFoundException.class, () -> orderService.unApprove(ORDER_ID));
+        verify(ordersRepository).existsById(ORDER_ID);
         verify(ordersRepository, never()).unApproveOrder(anyLong());
     }
 
     @Test
     void addOrderRow() {
-        final Orders orders = new Orders(orderId, null, null, new HashSet<>(), false);
+        final Orders orders = new Orders(ORDER_ID, null, null, new HashSet<>(), false);
         final Appliance appliance = new Appliance();
-        appliance.setId(applianceId);
+        appliance.setId(APPLIANCE_ID);
 
-        when(ordersRepository.findById(orderId)).thenReturn(Optional.of(orders));
-        when(applianceRepository.findById(applianceId)).thenReturn(Optional.of(appliance));
+        when(ordersRepository.findById(ORDER_ID)).thenReturn(Optional.of(orders));
+        when(applianceRepository.findById(APPLIANCE_ID)).thenReturn(Optional.of(appliance));
 
-        orderService.addOrderRow(orderId, applianceId, NUMBER, PRICE);
+        orderService.addOrderRow(ORDER_ID, APPLIANCE_ID, NUMBER, PRICE);
 
         final ArgumentCaptor<OrderRow> captor = ArgumentCaptor.forClass(OrderRow.class);
         verify(orderRowRepository).save(captor.capture());
@@ -234,23 +230,23 @@ class OrderServiceImplTest {
 
     @Test
     void addOrderRowThrowsWhenOrderNotExists() {
-        when(ordersRepository.findById(orderId)).thenReturn(Optional.empty());
+        when(ordersRepository.findById(ORDER_ID)).thenReturn(Optional.empty());
 
-        assertThrows(OrderNotFoundException.class, () -> orderService.addOrderRow(orderId, applianceId, NUMBER, PRICE));
-        verify(ordersRepository).findById(orderId);
+        assertThrows(OrderNotFoundException.class, () -> orderService.addOrderRow(ORDER_ID, APPLIANCE_ID, NUMBER, PRICE));
+        verify(ordersRepository).findById(ORDER_ID);
         verifyNoInteractions(applianceRepository, orderRowRepository);
     }
 
     @Test
     void addOrderRowThrowsWhenApplianceNotExists() {
-        final Orders orders = new Orders(orderId, null, null, new HashSet<>(), false);
+        final Orders orders = new Orders(ORDER_ID, null, null, new HashSet<>(), false);
 
-        when(ordersRepository.findById(orderId)).thenReturn(Optional.of(orders));
-        when(applianceRepository.findById(applianceId)).thenReturn(Optional.empty());
+        when(ordersRepository.findById(ORDER_ID)).thenReturn(Optional.of(orders));
+        when(applianceRepository.findById(APPLIANCE_ID)).thenReturn(Optional.empty());
 
-        assertThrows(ApplianceNotFoundException.class, () -> orderService.addOrderRow(orderId, applianceId, NUMBER, PRICE));
-        verify(ordersRepository).findById(orderId);
-        verify(applianceRepository).findById(applianceId);
+        assertThrows(ApplianceNotFoundException.class, () -> orderService.addOrderRow(ORDER_ID, APPLIANCE_ID, NUMBER, PRICE));
+        verify(ordersRepository).findById(ORDER_ID);
+        verify(applianceRepository).findById(APPLIANCE_ID);
         verifyNoInteractions(orderRowRepository);
     }
 
@@ -290,29 +286,29 @@ class OrderServiceImplTest {
 
     @Test
     void assignEmployee() {
-        final Orders order = new Orders(orderId, null, null, new HashSet<>(), false);
+        final Orders order = new Orders(ORDER_ID, null, null, new HashSet<>(), false);
         final Employee employee = new Employee();
-        employee.setId(employeeId);
+        employee.setId(EMPLOYEE_ID);
 
-        when(ordersRepository.findById(orderId)).thenReturn(Optional.of(order));
-        when(employeeRepository.findById(employeeId)).thenReturn(Optional.of(employee));
+        when(ordersRepository.findById(ORDER_ID)).thenReturn(Optional.of(order));
+        when(employeeRepository.findById(EMPLOYEE_ID)).thenReturn(Optional.of(employee));
 
-        orderService.assign(orderId, employeeId);
+        orderService.assign(ORDER_ID, EMPLOYEE_ID);
 
-        verify(ordersRepository).findById(orderId);
-        verify(employeeRepository).findById(employeeId);
+        verify(ordersRepository).findById(ORDER_ID);
+        verify(employeeRepository).findById(EMPLOYEE_ID);
         verify(ordersRepository).save(order);
         assertEquals(employee, order.getEmployee());
     }
 
     @Test
     void assignSetsEmployeeToNullWhenNotExists() {
-        final Orders order = new Orders(orderId, null, null, new HashSet<>(), false);
+        final Orders order = new Orders(ORDER_ID, null, null, new HashSet<>(), false);
 
-        when(ordersRepository.findById(orderId)).thenReturn(Optional.of(order));
-        when(employeeRepository.findById(employeeId)).thenReturn(Optional.empty());
+        when(ordersRepository.findById(ORDER_ID)).thenReturn(Optional.of(order));
+        when(employeeRepository.findById(EMPLOYEE_ID)).thenReturn(Optional.empty());
 
-        orderService.assign(orderId, employeeId);
+        orderService.assign(ORDER_ID, EMPLOYEE_ID);
 
         assertNull(order.getEmployee());
         verify(ordersRepository).save(order);
@@ -320,10 +316,10 @@ class OrderServiceImplTest {
 
     @Test
     void assignThrowsWhenOrderNotExists() {
-        when(ordersRepository.findById(orderId)).thenReturn(Optional.empty());
+        when(ordersRepository.findById(ORDER_ID)).thenReturn(Optional.empty());
 
-        assertThrows(OrderNotFoundException.class, () -> orderService.assign(orderId, employeeId));
-        verify(ordersRepository).findById(orderId);
+        assertThrows(OrderNotFoundException.class, () -> orderService.assign(ORDER_ID, EMPLOYEE_ID));
+        verify(ordersRepository).findById(ORDER_ID);
         verifyNoInteractions(employeeRepository);
     }
 }

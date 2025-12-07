@@ -19,7 +19,7 @@ import static org.mockito.Mockito.when;
 @ExtendWith(MockitoExtension.class)
 class OrderSecurityTest {
 
-    private static final long orderId = 1L;
+    private static final long ORDER_ID = 1L;
     private static final String EMAIL = "client1@gmail.com";
     private static final String OTHER_EMAIL = "client2@gmail.com";
 
@@ -39,31 +39,31 @@ class OrderSecurityTest {
 
     @Test
     void isOwnerOfOrderTrue() {
-        when(ordersRepository.findById(orderId)).thenReturn(Optional.of(orderWithEmail(EMAIL)));
+        when(ordersRepository.findById(ORDER_ID)).thenReturn(Optional.of(orderWithEmail(EMAIL)));
 
-        boolean result = orderSecurity.isOwnerOfOrder(orderId, EMAIL);
+        boolean result = orderSecurity.isOwnerOfOrder(ORDER_ID, EMAIL);
 
         assertTrue(result);
-        verify(ordersRepository).findById(orderId);
+        verify(ordersRepository).findById(ORDER_ID);
     }
 
     @Test
     void isOwnerOfOrderFalse() {
-        when(ordersRepository.findById(orderId)).thenReturn(Optional.of(orderWithEmail(OTHER_EMAIL)));
+        when(ordersRepository.findById(ORDER_ID)).thenReturn(Optional.of(orderWithEmail(OTHER_EMAIL)));
 
-        boolean result = orderSecurity.isOwnerOfOrder(orderId, EMAIL);
+        boolean result = orderSecurity.isOwnerOfOrder(ORDER_ID, EMAIL);
 
         assertFalse(result);
-        verify(ordersRepository).findById(orderId);
+        verify(ordersRepository).findById(ORDER_ID);
     }
 
     @Test
     void isOwnerOfOrderFalseNotExist() {
-        when(ordersRepository.findById(orderId)).thenReturn(Optional.empty());
+        when(ordersRepository.findById(ORDER_ID)).thenReturn(Optional.empty());
 
-        boolean result = orderSecurity.isOwnerOfOrder(orderId, EMAIL);
+        boolean result = orderSecurity.isOwnerOfOrder(ORDER_ID, EMAIL);
 
         assertFalse(result);
-        verify(ordersRepository).findById(orderId);
+        verify(ordersRepository).findById(ORDER_ID);
     }
 }

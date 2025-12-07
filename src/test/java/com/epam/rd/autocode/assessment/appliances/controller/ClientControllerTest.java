@@ -23,7 +23,7 @@ import static org.mockito.Mockito.*;
 @ExtendWith(MockitoExtension.class)
 class ClientControllerTest {
 
-    private static final long id = 1L;
+    private static final long ID = 1L;
     private static final String PASSWORD = "pass";
 
     @Mock
@@ -89,8 +89,8 @@ class ClientControllerTest {
 
     @Test
     void delete() {
-        String view = controller.delete(id);
+        String view = controller.delete(ID);
         assertEquals("redirect:/clients", view);
-        verify(clientService).delete(id);
+        verify(clientService).delete(ID);
     }
 }

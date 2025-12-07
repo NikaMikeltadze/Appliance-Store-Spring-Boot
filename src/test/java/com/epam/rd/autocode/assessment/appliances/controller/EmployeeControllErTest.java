@@ -22,7 +22,7 @@ import static org.mockito.Mockito.*;
 @ExtendWith(MockitoExtension.class)
 public class EmployeeControllErTest {
 
-    private static final long id = 1L;
+    private static final long ID = 1L;
 
     @Mock
     private EmployeeServiceImpl employeeService;
@@ -85,9 +85,9 @@ public class EmployeeControllErTest {
 
     @Test
     void delete() {
-        String view = controller.delete(id);
+        String view = controller.delete(ID);
 
         assertEquals("redirect:/employees", view);
-        verify(employeeService).delete(id);
+        verify(employeeService).delete(ID);
     }
 }

@@ -29,8 +29,8 @@ import static org.mockito.Mockito.*;
 @ExtendWith(MockitoExtension.class)
 class EmployeeServiceImplTest {
 
-    private static final long id = 1L;
-    private static final long id2 = 2L;
+    private static final long ID = 1L;
+    private static final long ID_2 = 2L;
     private static final String NAME = "Test";
     private static final String ANOTHER_NAME = "Test2";
     private static final String EMAIL = "test@gmail.com";
@@ -51,11 +51,11 @@ class EmployeeServiceImplTest {
     @Test
     @DisplayName("get all employees")
     void getAllReturnsMappedResponses() {
-        final Employee firstEmployee = new Employee(id, NAME, EMAIL, PASSWORD, DEPARTMENT);
-        final Employee secondEmployee = new Employee(id2, ANOTHER_NAME, ANOTHER_EMAIL, PASSWORD, ANOTHER_DEPARTMENT);
+        final Employee firstEmployee = new Employee(ID, NAME, EMAIL, PASSWORD, DEPARTMENT);
+        final Employee secondEmployee = new Employee(ID_2, ANOTHER_NAME, ANOTHER_EMAIL, PASSWORD, ANOTHER_DEPARTMENT);
 
-        final EmployeeResponse firstResponse = new EmployeeResponse(id, NAME, EMAIL, DEPARTMENT);
-        final EmployeeResponse secondResponse = new EmployeeResponse(id2, ANOTHER_NAME, ANOTHER_EMAIL, ANOTHER_DEPARTMENT);
+        final EmployeeResponse firstResponse = new EmployeeResponse(ID, NAME, EMAIL, DEPARTMENT);
+        final EmployeeResponse secondResponse = new EmployeeResponse(ID_2, ANOTHER_NAME, ANOTHER_EMAIL, ANOTHER_DEPARTMENT);
 
         when(employeeRepository.findAll()).thenReturn(List.of(firstEmployee, secondEmployee));
         when(mapper.toResponse(firstEmployee)).thenReturn(firstResponse);
@@ -71,8 +71,8 @@ class EmployeeServiceImplTest {
 
     @Test
     void getPaginated() {
-        final Employee employee = new Employee(id, NAME, EMAIL, PASSWORD, DEPARTMENT);
-        final EmployeeResponse response = new EmployeeResponse(id, NAME, EMAIL, DEPARTMENT);
+        final Employee employee = new Employee(ID, NAME, EMAIL, PASSWORD, DEPARTMENT);
+        final EmployeeResponse response = new EmployeeResponse(ID, NAME, EMAIL, DEPARTMENT);
         final Page<Employee> page = new PageImpl<>(List.of(employee));
         final PageRequest request = PageRequest.of(1, 5);
 
@@ -88,32 +88,32 @@ class EmployeeServiceImplTest {
 
     @Test
     void getById() {
-        final Employee employee = new Employee(id, NAME, EMAIL, PASSWORD, DEPARTMENT);
-        final EmployeeResponse response = new EmployeeResponse(id, NAME, EMAIL, DEPARTMENT);
+        final Employee employee = new Employee(ID, NAME, EMAIL, PASSWORD, DEPARTMENT);
+        final EmployeeResponse response = new EmployeeResponse(ID, NAME, EMAIL, DEPARTMENT);
 
-        when(employeeRepository.findById(id)).thenReturn(Optional.of(employee));
+        when(employeeRepository.findById(ID)).thenReturn(Optional.of(employee));
         when(mapper.toResponse(employee)).thenReturn(response);
 
-        final EmployeeResponse testResult = employeeService.getById(id);
+        final EmployeeResponse testResult = employeeService.getById(ID);
 
         assertEquals(response, testResult);
-        verify(employeeRepository).findById(id);
+        verify(employeeRepository).findById(ID);
         verify(mapper).toResponse(employee);
     }
 
     @Test
     void getByIdThrowsWhenNotExists() {
-        when(employeeRepository.findById(id)).thenReturn(Optional.empty());
+        when(employeeRepository.findById(ID)).thenReturn(Optional.empty());
 
-        assertThrows(EmployeeNotFoundException.class, () -> employeeService.getById(id));
-        verify(employeeRepository).findById(id);
+        assertThrows(EmployeeNotFoundException.class, () -> employeeService.getById(ID));
+        verify(employeeRepository).findById(ID);
         verifyNoInteractions(mapper);
     }
 
     @Test
     void saveEmployee() {
         final EmployeeRequest request = new EmployeeRequest(NAME, EMAIL, PASSWORD, DEPARTMENT);
-        final Employee entity = new Employee(id, NAME, EMAIL, PASSWORD, DEPARTMENT);
+        final Employee entity = new Employee(ID, NAME, EMAIL, PASSWORD, DEPARTMENT);
 
         when(mapper.toEntity(request)).thenReturn(entity);
         employeeService.save(request);
@@ -124,29 +124,29 @@ class EmployeeServiceImplTest {
 
     @Test
     void deleteEmployeeWhenExists() {
-        when(employeeRepository.existsById(id)).thenReturn(true);
-        employeeService.delete(id);
+        when(employeeRepository.existsById(ID)).thenReturn(true);
+        employeeService.delete(ID);
 
-        verify(employeeRepository).existsById(id);
-        verify(employeeRepository).deleteById(id);
+        verify(employeeRepository).existsById(ID);
+        verify(employeeRepository).deleteById(ID);
     }
 
     @Test
     void deleteThrowsWhenHasOrders() {
-        when(employeeRepository.existsById(id)).thenReturn(true);
-        doThrow(new DataIntegrityViolationException("")).when(employeeRepository).deleteById(id);
+        when(employeeRepository.existsById(ID)).thenReturn(true);
+        doThrow(new DataIntegrityViolationException("")).when(employeeRepository).deleteById(ID);
 
-        assertThrows(CanNotDeleteEmployeeException.class, () -> employeeService.delete(id));
-        verify(employeeRepository).existsById(id);
-        verify(employeeRepository).deleteById(id);
+        assertThrows(CanNotDeleteEmployeeException.class, () -> employeeService.delete(ID));
+        verify(employeeRepository).existsById(ID);
+        verify(employeeRepository).deleteById(ID);
     }
 
     @Test
     void deleteThrowsWhenNotExist() {
-        when(employeeRepository.existsById(id)).thenReturn(false);
+        when(employeeRepository.existsById(ID)).thenReturn(false);
 
-        assertThrows(EmployeeNotFoundException.class, () -> employeeService.delete(id));
-        verify(employeeRepository).existsById(id);
+        assertThrows(EmployeeNotFoundException.class, () -> employeeService.delete(ID));
+        verify(employeeRepository).existsById(ID);
         verify(employeeRepository, never()).deleteById(anyLong());
     }
 }
