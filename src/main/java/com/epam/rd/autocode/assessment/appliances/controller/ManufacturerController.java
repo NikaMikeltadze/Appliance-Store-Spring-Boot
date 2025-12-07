@@ -48,4 +48,10 @@ public class ManufacturerController extends BaseController {
         manufacturerService.save(manufacturerDTO);
         return "redirect:/manufacturers";
     }
+
+    @PostMapping("/delete/{id}")
+    public String delete(@PathVariable Long id) {
+        manufacturerService.delete(id);
+        return "redirect:/manufacturers";
+    }
 }

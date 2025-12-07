@@ -52,7 +52,7 @@ public class EmployeeController extends BaseController {
         return "redirect:/employees";
     }
 
-    @GetMapping("/{id}/delete")
+    @PostMapping("/delete/{id}")
     public String delete(@PathVariable Long id) {
         employeeService.delete(id);
         return "redirect:/employees";

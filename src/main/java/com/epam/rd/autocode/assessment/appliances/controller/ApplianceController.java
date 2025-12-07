@@ -60,6 +60,11 @@ public class ApplianceController extends BaseController {
         return "redirect:/appliances";
     }
 
+    @PostMapping("/delete/{id}")
+    public String deleteAppliance(@PathVariable Long id, Model model) {
+        applianceService.delete(id);
+        return "redirect:/appliances";
+    }
 
     private void initFormModel(Model model) {
         model.addAttribute("manufacturers", manufacturerService.getAll());

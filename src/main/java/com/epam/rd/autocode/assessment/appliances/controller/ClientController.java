@@ -6,6 +6,8 @@ import com.epam.rd.autocode.assessment.appliances.service.impl.ClientServiceImpl
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -16,6 +18,7 @@ import org.springframework.web.bind.annotation.*;
 @RequiredArgsConstructor
 public class ClientController extends BaseController {
     private final ClientServiceImpl clientService;
+    private final PasswordEncoder passwordEncoder;
 
     @GetMapping
     public String clients(
@@ -41,15 +44,17 @@ public class ClientController extends BaseController {
             @Valid @ModelAttribute("client") ClientRequest client,
             BindingResult bindingResult, Model model) {
         if (bindingResult.hasErrors()) {
+            client.setPassword(client.getPassword());
             model.addAttribute("client", client);
             return "client/newClient";
         }
 
+        client.setPassword(passwordEncoder.encode(client.getPassword()));
         clientService.save(client);
         return "redirect:/clients";
     }
 
-    @GetMapping("/{id}/delete")
+    @PostMapping("delete/{id}")
     public String delete(@PathVariable Long id) {
         clientService.delete(id);
         return "redirect:/clients";

@@ -12,6 +12,7 @@ import com.epam.rd.autocode.assessment.appliances.service.impl.OrderServiceImpl;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.stereotype.Controller;
@@ -36,41 +37,36 @@ public class OrdersController extends BaseController {
             Model model,
             Authentication authentication) {
         Page<OrderResponse> orders;
-        if (authentication.getAuthorities().contains(new SimpleGrantedAuthority("ROLE_CLIENT"))) {
-            String username = authentication.getName();
-            orders = orderService.getByClientEmail(username, page, size);
+        boolean isClient = authentication.getAuthorities().contains(new SimpleGrantedAuthority("ROLE_CLIENT"));
+        boolean isAdmin = authentication.getAuthorities().contains(new SimpleGrantedAuthority("ROLE_ADMIN"));
+        if (isClient) {
+            String email = authentication.getName();
+            orders = orderService.getByClientEmailPaginated(email, page, size);
+        } else if (!isAdmin) { //EMPLOYEE
+            String email = authentication.getName();
+            orders = orderService.getByEmployeeEmailPaginated(email, page, size);
         } else {
             orders = orderService.getPaginated(page, size);
         }
-        model.addAttribute("orders", orders);
+        model.addAttribute("orders", orders.getContent());
         model.addAttribute("currPage", page);
         model.addAttribute("totalPages", orders.getTotalPages());
         model.addAttribute("size", size);
+        if (isAdmin) model.addAttribute("employees", employeeService.getAll());
         return "order/orders";
     }
 
-    @GetMapping("/add")
-    public String add(Model model) {
-        model.addAttribute("order", new OrderRequest());
-        model.addAttribute("employees", employeeService.getAll()); //TODO: access denied both on client and employee
-        model.addAttribute("clients", clientService.getAll());
-        return "order/newOrder";
-    }
 
     @PostMapping("add-order")
-    public String addOrder(
-            @Valid @ModelAttribute OrderRequest orderRequest,
-            BindingResult bindingResult,
-            Model model) {
-        if (bindingResult.hasErrors()) {
-            model.addAttribute("order", orderRequest);
-            return "order/newOrder";
-        }
+    public String addOrder(Authentication auth) {
+        OrderRequest orderRequest = new OrderRequest();
+        orderRequest.setClientID(clientService.getByEmail(auth.getName()).getId());
+        orderRequest.setEmployeeID(null);
         orderService.save(orderRequest);
         return "redirect:/orders";
     }
 
-    @GetMapping("/{id}/delete")
+    @PostMapping("/delete/{id}")
     public String delete(@PathVariable Long id) {
         orderService.delete(id);
         return "redirect:/orders";
@@ -88,16 +84,16 @@ public class OrdersController extends BaseController {
         return "redirect:/orders";
     }
 
-    @GetMapping("/{id}/edit")
+    @PostMapping("/edit/{id}")
     public String edit(
-            @PathVariable Long id,
+            @PathVariable(name = "id") Long orderId,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size,
             Model model) {
 
-        Page<OrderRowResponse> rows = orderRowService.getByOrderId(id, page, size);
-        model.addAttribute("order", orderService.getById(id));
-        model.addAttribute("rows", rows);
+        Page<OrderRowResponse> rows = orderRowService.getByOrderId(orderId, page, size);
+        model.addAttribute("order", orderService.getById(orderId));
+        model.addAttribute("rows", rows.getContent());
         model.addAttribute("currPage", page);
         model.addAttribute("totalPages", rows.getTotalPages());
         model.addAttribute("size", size);
@@ -105,17 +101,17 @@ public class OrdersController extends BaseController {
     }
 
 
-    @GetMapping("/{id}/delete/{orderRowId}")
+    @PostMapping("/{id}/delete/{orderRowId}")
     public String removeOrderRow(@PathVariable Long id, @PathVariable Long orderRowId) {
-        orderRowService.delete(orderRowId);
-        return "redirect:/orders/" + id + "/edit";
+        orderRowService.delete(id, orderRowId);
+        return "redirect:/orders";
     }
 
-    @GetMapping("/{id}/choice-appliance")
+    @PostMapping("/{id}/choice-appliance")
     public String choiceAppliance(@PathVariable Long id, Model model) {
         model.addAttribute("ordersId", id);
         model.addAttribute("appliances", applianceService.getAll());
-        model.addAttribute("orderRowRequest", new OrderRequest());
+        model.addAttribute("orderRowRequest", new OrderRowRequest());
         return "order/choiceAppliance";
     }
 
@@ -126,6 +122,10 @@ public class OrdersController extends BaseController {
                                Model model) {
 
         if (bindingResult.hasErrors()) {
+            if (bindingResult.hasFieldErrors("number")) {
+                model.addAttribute("invalidNumber", true);
+                model.addAttribute("failedApplianceId", orderRowRequest.getApplianceId());
+            }
             model.addAttribute("ordersId", id);
             model.addAttribute("appliances", applianceService.getAll());
             model.addAttribute("orderRowRequest", orderRowRequest);
@@ -133,7 +133,13 @@ public class OrdersController extends BaseController {
         }
 
         orderService.addOrderRow(id, orderRowRequest.getApplianceId(), orderRowRequest.getNumber(), orderRowRequest.getAmount());
-        return "redirect:/orders/" + id + "/edit";
+        return "redirect:/orders";
     }
 
+    @PostMapping("/{id}/assign-employee")
+    @PreAuthorize("hasRole('ADMIN')")
+    public String assignEmployee(@PathVariable Long id, @RequestParam Long employeeId) {
+        orderService.assign(id, employeeId);
+        return "redirect:/orders";
+    }
 }
